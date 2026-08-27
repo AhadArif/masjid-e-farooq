@@ -1,0 +1,22 @@
+{
+  "name": "masjid-farooq",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "nuxt dev",
+    "build": "nuxt build",
+    "preview": "nuxt preview"
+  },
+  "dependencies": {
+    "@nuxt/image": "^1.8.0",
+    "@nuxtjs/google-fonts": "^3.2.0",
+    "nuxt": "^3.13.0"
+  },
+  "allowScripts": {
+    "sharp@0.32.6": true,
+    "esbuild@0.28.2": true
+  },
+  "devDependencies": {
+    "prettier": "^3.9.6"
+  }
+}

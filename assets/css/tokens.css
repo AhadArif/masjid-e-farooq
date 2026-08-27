@@ -1,0 +1,29 @@
+:root {
+  --bg: #eae0c8;
+  --bg-alt: #ddd4b8;
+  --surface: #1a1612;
+  --surface-soft: #222018;
+  --border: rgba(180, 160, 100, 0.3);
+  --gold: #b8832a;
+  --green: #005f3c;
+  --gold-muted: rgba(184, 131, 42, 0.5);
+  --gold-dim: rgba(184, 131, 42, 0.15);
+  --text: #1a1612;
+  --text-muted: #6b5e45;
+  --text-light: #f5efe4;
+  --text-faint: rgba(245, 239, 228, 0.4);
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --flute-light: #d5cebc;
+  --flute-shadow: #a8a090;
+  --marble-band: #1e1a16;
+
+  /* ABOUT PAGE */
+  --travertine: #e8dcc8;
+  --travertine-text: #4a3a1e;
+  --travertine-heading: #1a1208;
+  --travertine-gold: #8b6914;
+  --travertine-border: rgba(139, 105, 20, 0.25);
+  --travertine-shadow: rgba(80, 60, 20, 0.12);
+}

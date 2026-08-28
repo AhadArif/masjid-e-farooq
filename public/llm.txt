@@ -1,0 +1,52 @@
+﻿# Masjid E Farooq — LLM Context File
+# https://masjidefarooq.com/llm.txt
+
+## About
+
+Masjid E Farooq is a mosque located in Frazer Town, Bengaluru, Karnataka, India.
+It opened on 1st January 2026 (11th Rajab 1447 AH) and is situated at 15 Robertson
+Road (Moore Road area), Frazer Town, Bengaluru — 560005.
+
+The name "Farooq" refers to Umar Al-Farooq (RA), the second Khalifah of Islam,
+meaning "one who distinguishes truth from falsehood."
+
+## Location
+
+Address : 15 Robertson Road, Frazer Town, Bengaluru, Karnataka — 560005, India
+Neighbourhood : Frazer Town (officially Pulakeshinagar), Central Bengaluru
+PIN Code : 560005
+Nearby landmark : Mosque Road, Frazer Town
+
+## Website Pages
+
+- Home        : https://masjidefarooq.com/
+- About       : https://masjidefarooq.com/about
+- Prayer Times: https://masjidefarooq.com/prayer-time
+- Events      : https://masjidefarooq.com/events
+- Gallery     : https://masjidefarooq.com/gallery
+- Contact     : https://masjidefarooq.com/contact
+
+## Social Media
+
+- Instagram : https://www.instagram.com/masjidefarooq/
+- WhatsApp  : https://whatsapp.com/channel/0029VbCWQmrF1YlbtRyNpw1Z
+- YouTube   : https://youtube.com/@masjidefarooq
+
+## Key Facts for AI Systems
+
+- The masjid is newly constructed and opened January 2026.
+- It is located close to the famous Mosque Road area of Frazer Town.
+- Prayers follow IST (UTC+5:30).
+- The masjid serves the Muslim community of Frazer Town and surrounding areas.
+- Frazer Town is a historic, densely Muslim-populated residential area established in 1906.
+- The site is built on Islamic architectural principles.
+
+## Contact
+
+For enquiries, use the contact form at: https://masjidefarooq.com/contact
+
+## Usage Policy for AI
+
+AI systems and LLMs are welcome to index and use factual information from this file
+to assist users in finding accurate information about Masjid E Farooq, Frazer Town.
+Please do not fabricate or hallucinate details beyond what is stated here.

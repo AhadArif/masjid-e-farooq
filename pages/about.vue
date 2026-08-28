@@ -1,3 +1,35 @@
+<script setup>
+
+/* =========================================================
+   SEO
+   ========================================================= */
+
+useSeoMeta({
+  title: "About Us — Masjid E Farooq, Frazer Town",
+  description:
+    "Learn about the history, vision, and community behind Masjid E Farooq — a new mosque opened in January 2026 in Frazer Town, Bengaluru, Karnataka.",
+  ogTitle: "About Masjid E Farooq — Frazer Town, Bengaluru",
+  ogDescription:
+    "The history, vision, and community behind Masjid E Farooq, Frazer Town, Bengaluru — opened 1st January 2026.",
+  ogUrl: "https://masjidefarooq.com/about",
+  ogType: "website",
+  ogImage: "https://masjidefarooq.com/image.png",
+  ogLocale: "en_IN",
+  ogSiteName: "Masjid E Farooq",
+  twitterCard: "summary_large_image",
+  twitterTitle: "About Masjid E Farooq — Frazer Town, Bengaluru",
+  twitterDescription:
+    "The story behind Masjid E Farooq — opened January 2026 in Frazer Town, Bengaluru.",
+  twitterImage: "https://masjidefarooq.com/image.png",
+});
+
+useHead({
+  link: [{ rel: "canonical", href: "https://masjidefarooq.com/about" }],
+});
+
+</script>
+
+
 <template>
 
   <main class="about-page">
@@ -33,9 +65,7 @@
          STORY
          ===================================================== -->
 
-    <section
-      class="about-story section-shell"
-    >
+    <section class="about-story section-shell">
 
       <div class="content">
 
@@ -264,7 +294,7 @@
         <div class="team-image-wrap">
 
           <img
-            src="/images/team.png"
+            src="public/images/team.png"
             alt="The team of Masjid E Farooq"
           />
 
@@ -276,22 +306,101 @@
 
 
     <!-- =====================================================
-         CLOSING
+         WHATSAPP COMMUNITY
          ===================================================== -->
 
     <section class="about-closing section-shell">
 
       <div class="content">
 
-        <span class="eyebrow">
-          Masjid E Farooq
-        </span>
+        <div class="community-layout">
 
-        <h2>
-          A Place To Pray.
-          <br />
-          A Place To Belong.
-        </h2>
+          <!-- =================================================
+               LEFT: TEXT
+               ================================================= -->
+
+          <div class="community-copy">
+
+            <span class="eyebrow">
+              Masjid E Farooq
+            </span>
+
+            <h2>
+              A Place
+              <br />
+              Everyone Belongs.
+            </h2>
+
+            <p>
+              Stay connected with Masjid E Farooq through
+              our WhatsApp Community for announcements,
+              updates, events and important information.
+            </p>
+
+            <a
+              href="https://whatsapp.com/channel/0029VbCWQmrF1YlbtRyNpw1Z"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="community-button"
+            >
+
+              <svg
+                class="whatsapp-icon"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+              >
+
+                <path
+                  d="M12 3.5a8.5 8.5 0 0 0-7.3 12.85L3.5 20.5l4.3-1.15A8.5 8.5 0 1 0 12 3.5Z"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linejoin="round"
+                />
+
+                <path
+                  d="M8.7 8.4c.2-.35.45-.37.72-.37h.5c.18 0 .37.07.46.3l.6 1.45c.1.24.08.43-.08.62l-.48.58c-.13.16-.18.3-.08.5.38.78 1 1.4 1.78 1.78.2.1.34.05.5-.08l.58-.48c.19-.16.38-.18.62-.08l1.45.6c.23.09.3.28.3.46v.5c0 .27-.02.52-.37.72-.35.2-1.2.45-2.05.1-.85-.35-2.95-1.45-4.15-2.65-1.2-1.2-2.3-3.3-2.65-4.15-.35-.85-.1-1.7.1-2.05Z"
+                  fill="currentColor"
+                />
+
+              </svg>
+
+              <span>
+                Follow our Community
+              </span>
+
+              <span class="community-arrow">
+                →
+              </span>
+
+            </a>
+
+          </div>
+
+
+          <!-- =================================================
+               RIGHT: COMMUNITY IMAGE PLACEHOLDER
+               ================================================= -->
+
+          <div class="community-image-wrap">
+
+            <!--
+              Replace this placeholder later with:
+
+              <img
+                src="/images/whatsapp-community.png"
+                alt="Masjid E Farooq WhatsApp Community"
+                class="community-image"
+              />
+            -->
+
+            <span class="community-placeholder">
+              COMMUNITY IMAGE
+            </span>
+
+          </div>
+
+        </div>
 
       </div>
 
@@ -551,13 +660,6 @@
   background: var(--surface);
 }
 
-
-/*
-   Card + emblem sit side by side.
-
-   The emblem is deliberately OUTSIDE
-   the identity card.
-*/
 
 .identity-layout {
   display: flex;
@@ -836,7 +938,7 @@
 
 
 /* =========================================================
-   CLOSING
+   WHATSAPP COMMUNITY
    ========================================================= */
 
 .about-closing {
@@ -848,21 +950,203 @@
 
   background:
     radial-gradient(
-      circle at 50% 50%,
+      circle at 75% 50%,
       rgba(184, 131, 42, 0.08),
-      transparent 45%
+      transparent 40%
     ),
     var(--surface);
 }
 
 
-.about-closing h2 {
+.community-layout {
+  display: grid;
+
+  grid-template-columns:
+    1.15fr 0.85fr;
+
+  gap: 90px;
+
+  align-items: center;
+}
+
+
+.community-copy {
+  max-width: 720px;
+}
+
+
+.community-copy h2 {
+  margin: 0;
+
   color: var(--text-light);
 
   font-size:
     clamp(50px, 7vw, 100px);
 
   line-height: 0.9;
+}
+
+
+.community-copy p {
+  max-width: 560px;
+
+  margin:
+    28px 0 30px;
+
+  color:
+    rgba(245, 239, 228, 0.62);
+
+  font-size: 15px;
+
+  line-height: 1.9;
+}
+
+
+/* =========================================================
+   WHATSAPP BUTTON
+   ========================================================= */
+
+.community-button {
+  display: inline-flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 9px;
+
+  min-height: 44px;
+
+  padding:
+    11px 17px;
+
+  border:
+    1px solid
+    rgba(184, 131, 42, 0.55);
+
+  border-radius: 9px;
+
+  background: transparent;
+
+  color: var(--gold);
+
+  font-family: "Inter", sans-serif;
+
+  font-size: 9px;
+
+  font-weight: 600;
+
+  letter-spacing: 0.12em;
+
+  line-height: 1;
+
+  text-transform: uppercase;
+
+  text-decoration: none;
+
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    transform 0.25s ease;
+}
+
+
+.whatsapp-icon {
+  width: 17px;
+
+  height: 17px;
+
+  flex-shrink: 0;
+}
+
+
+.community-arrow {
+  margin-left: 3px;
+
+  font-size: 14px;
+
+  line-height: 1;
+
+  transition:
+    transform 0.25s ease;
+}
+
+
+@media (hover: hover) and (pointer: fine) {
+
+  .community-button:hover {
+    background: var(--gold);
+
+    color: #17140f;
+
+    transform: translateY(-2px);
+  }
+
+
+  .community-button:hover .community-arrow {
+    transform: translateX(3px);
+  }
+
+}
+
+
+/* =========================================================
+   COMMUNITY IMAGE PLACEHOLDER
+   ========================================================= */
+
+.community-image-wrap {
+  width: 100%;
+
+  max-width: 360px;
+
+  aspect-ratio: 1 / 1;
+
+  margin-inline: auto;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  overflow: hidden;
+
+  background:
+    rgba(255, 255, 255, 0.025);
+
+  border:
+    1px solid
+    rgba(184, 131, 42, 0.28);
+
+  border-radius:
+    var(--radius-lg);
+}
+
+
+.community-placeholder {
+  color:
+    rgba(184, 131, 42, 0.38);
+
+  font-family: "Inter", sans-serif;
+
+  font-size: 8px;
+
+  font-weight: 500;
+
+  letter-spacing: 0.18em;
+
+  text-transform: uppercase;
+}
+
+
+.community-image {
+  display: block;
+
+  width: 100%;
+
+  height: 100%;
+
+  object-fit: cover;
 }
 
 
@@ -910,6 +1194,17 @@
 
   .founder-grid {
     gap: 50px;
+  }
+
+
+  .community-layout {
+    gap: 50px;
+  }
+
+
+  .community-copy h2 {
+    font-size:
+      clamp(48px, 6vw, 78px);
   }
 
 }
@@ -1164,17 +1459,50 @@
 
 
   /* =======================================================
-     CLOSING
+     WHATSAPP COMMUNITY
      ======================================================= */
 
   .about-closing {
-    min-height: 50vh;
+    min-height: auto;
+
+    padding:
+      90px 0;
   }
 
 
-  .about-closing h2 {
+  .community-layout {
+    grid-template-columns: 1fr;
+
+    gap: 48px;
+  }
+
+
+  .community-copy h2 {
     font-size:
       clamp(50px, 14vw, 78px);
+  }
+
+
+  .community-copy p {
+    margin-top: 24px;
+
+    font-size: 14px;
+
+    line-height: 1.85;
+  }
+
+
+  .community-image-wrap {
+    width: 100%;
+
+    max-width: 280px;
+
+    margin-inline: auto;
+  }
+
+
+  .community-button {
+    min-height: 44px;
   }
 
 }

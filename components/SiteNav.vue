@@ -1,17 +1,25 @@
 <script setup>
-import { ref, onMounted, onBeforeUnmount } from "vue";
+import { ref, onMounted, onBeforeUnmount, computed } from "vue";
+import { useRoute } from "vue-router";
 
 const open = ref(false);
 const scrolled = ref(false);
+const route = useRoute();
 
 const links = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },
-  { label: "Prayer Times", href: "/#prayer-times" },
-  { label: "Events", href: "/#events" },
-  { label: "Team", href: "/#team" },
-  { label: "Contact", href: "/#contact" },
+  { label: "Prayer Times", href: "/prayer-time" },
+  { label: "Events", href: "/events" },
+  { label: "Gallery", href: "/gallery" },
+  { label: "Contact", href: "/contact" },
 ];
+
+/* Active tab: exact match for home, startsWith for all other routes */
+const isActive = (href) => {
+  if (href === "/") return route.path === "/";
+  return route.path.startsWith(href);
+};
 
 const checkScroll = () => {
   scrolled.value = window.scrollY > 60;
@@ -74,9 +82,7 @@ onBeforeUnmount(() => {
         v-for="link in links"
         :key="link.label"
         :href="link.href"
-        :class="{
-          active: link.label === 'Home'
-        }"
+        :class="{ active: isActive(link.href) }"
       >
         {{ link.label }}
       </a>

@@ -1,13 +1,41 @@
 <script setup>
 import { onBeforeUnmount, onMounted, ref } from "vue";
 
+/* =========================================================
+   SEO
+   ========================================================= */
+
+useSeoMeta({
+  title: "Masjid E Farooq — Frazer Town, Bengaluru",
+  description:
+    "Welcome to Masjid E Farooq — a newly opened mosque in the heart of Frazer Town, Bengaluru, Karnataka. Daily prayers, Jumu'ah, events, and community.",
+  ogTitle: "Masjid E Farooq — Frazer Town, Bengaluru",
+  ogDescription:
+    "A mosque in the heart of Frazer Town, Bengaluru. Daily Salah, Jumu'ah, community events and more.",
+  ogUrl: "https://masjidefarooq.com/",
+  ogType: "website",
+  ogImage: "https://masjidefarooq.com/image.png",
+  ogLocale: "en_IN",
+  ogSiteName: "Masjid E Farooq",
+  twitterCard: "summary_large_image",
+  twitterTitle: "Masjid E Farooq — Frazer Town, Bengaluru",
+  twitterDescription:
+    "A mosque in the heart of Frazer Town, Bengaluru. Daily Salah, Jumu'ah, and community events.",
+  twitterImage: "https://masjidefarooq.com/image.png",
+});
+
+useHead({
+  link: [{ rel: "canonical", href: "https://masjidefarooq.com/" }],
+});
+
+
 const prayers = [
-  ["Fajr", "5:02", "AM"],
+  ["Fajr", "5:35", "AM"],
   ["Sunrise", "6:18", "AM"],
-  ["Dhuhr", "12:28", "PM"],
-  ["Asr", "3:45", "PM"],
-  ["Maghrib", "6:32", "PM"],
-  ["Isha", "7:48", "PM"],
+  ["Dhuhr", "1:00", "PM"],
+  ["Asr", "5:15", "PM"],
+  ["Maghrib", "6:40", "PM"],
+  ["Isha", "8:30", "PM"],
 ];
 
 const activePrayer = ref("Isha");
@@ -1486,22 +1514,22 @@ onBeforeUnmount(() => {
   display: grid;
 
   grid-template-columns:
-    repeat(6, minmax(0, 1fr));
+    repeat(3, minmax(0, 1fr));
 
-  gap: 14px;
+  gap: 18px;
 }
 
 
 .prayer {
   position: relative;
 
-  min-height: 230px;
+  min-height: 260px;
 
   display: flex;
 
   flex-direction: column;
 
-  padding: 22px;
+  padding: 26px;
 
   overflow: hidden;
 
@@ -1541,7 +1569,7 @@ onBeforeUnmount(() => {
 
 .prayer-index {
   color:
-    rgba(245, 239, 228, 0.35);
+    rgba(245, 239, 228, 0.32);
 
   font-family: "Inter", sans-serif;
 
@@ -1582,7 +1610,7 @@ onBeforeUnmount(() => {
   font-family: "Inter", sans-serif;
 
   font-size:
-    clamp(34px, 2.8vw, 44px);
+    clamp(42px, 5vw, 62px);
 
   font-weight: 400;
 
@@ -1595,10 +1623,10 @@ onBeforeUnmount(() => {
 .prayer small {
   display: block;
 
-  margin-top: 9px;
+  margin-top: 10px;
 
   color:
-    rgba(255, 255, 255, 0.68);
+    rgba(255, 255, 255, 0.62);
 
   font-family: "Inter", sans-serif;
 

@@ -34,12 +34,12 @@ useHead({
    ========================================================= */
 
 const prayers = [
-  ["Fajr", "5:02", "AM"],
+  ["Fajr", "5:35", "AM"],
   ["Sunrise", "6:18", "AM"],
-  ["Dhuhr", "12:28", "PM"],
-  ["Asr", "3:45", "PM"],
-  ["Maghrib", "6:32", "PM"],
-  ["Isha", "7:48", "PM"],
+  ["Dhuhr", "1:00", "PM"],
+  ["Asr", "5:15", "PM"],
+  ["Maghrib", "6:40", "PM"],
+  ["Isha", "8:30", "PM"],
 ];
 
 const activePrayer = ref("Isha");

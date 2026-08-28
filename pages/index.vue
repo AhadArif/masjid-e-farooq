@@ -28,6 +28,9 @@ useHead({
   link: [{ rel: "canonical", href: "https://masjidefarooq.com/" }],
 });
 
+/* =========================================================
+   PRAYER TIMES
+   ========================================================= */
 
 const prayers = [
   ["Fajr", "5:35", "AM"],
@@ -43,6 +46,7 @@ let prayerTimerId = null;
 
 const prayerToMinutes = ([, time, period]) => {
   const [hours, minutes] = time.split(":").map(Number);
+
   let hour = hours;
 
   if (period === "PM" && hour !== 12) hour += 12;
@@ -53,20 +57,28 @@ const prayerToMinutes = ([, time, period]) => {
 
 const updateActivePrayer = () => {
   const now = new Date();
-  const currentMinutes = now.getHours() * 60 + now.getMinutes();
-  const salahPrayers = prayers.filter(([name]) => name !== "Sunrise");
 
-  let active = salahPrayers[salahPrayers.length - 1][0];
+  const currentMinutes =
+    now.getHours() * 60 + now.getMinutes();
+
+  const salahPrayers = prayers.filter(
+    ([name]) => name !== "Sunrise",
+  );
+
+  let active =
+    salahPrayers[salahPrayers.length - 1][0];
 
   for (const prayer of salahPrayers) {
-    if (currentMinutes >= prayerToMinutes(prayer)) {
+    if (
+      currentMinutes >=
+      prayerToMinutes(prayer)
+    ) {
       active = prayer[0];
     }
   }
 
   activePrayer.value = active;
 };
-
 
 /* =========================================================
    ANNOUNCEMENTS
@@ -79,10 +91,8 @@ const announcements = [
     date: "15 Rabi al-Awwal 1448",
     description:
       "Alhamdulillah, Masjid-e-Farooq witnessed a truly beautiful and blessed gathering as Mu-e-Mubarak of our beloved Rasool Allah ﷺ was brought to the Masjid. Filled with Durood-o-Salaam - as hundreds gathered with one emotion: Ishq-e-Rasool ﷺ. A truly beautiful and memorable conclusion to the gathering. May this blessed Mu-e-Mubarak be a source of immense barakah, rahmah and blessings for our Masjid, our families and our entire community, and a means of strengthening the love of Rasool Allah ﷺ in our hearts. Aameen.",
-
     mediaType: "video",
     media: "/videos/milad.mp4",
-
     link: "",
   },
 
@@ -92,10 +102,8 @@ const announcements = [
     date: "Sunday, 30th August 2026",
     description:
       "Immediately after Maghrib Salah. Seerat MCQ's and Prizes for participants who successfully completed the Motivational Programme by maintaining Fajr Jama'at, Isha Jama'am the complete nightly Majlis throughou he 12 days.",
-
     mediaType: "image",
     media: "/Majlis.jpg",
-
     link: "",
   },
 
@@ -104,15 +112,12 @@ const announcements = [
     title: "Coming Thursday",
     date: "After · 8:45 PM",
     description:
-      "Come together Send abundant Durood Express your love for Rasool Allah ﷺ",
-
+      "Every Thursday, we gather in love and remembrance to send Durood-o upon our beloved Rasool Allah. But as we are blessed to be in the beautiful days of RABI-UL-AWWAL with our hearts immersed in the SEERAT-E-RASOOL ﷺ, let us make tonight's gathering even more special.",
     mediaType: "image",
-    media: "",
-
+    media: "/darood.jpg",
     link: "",
   },
 ];
-
 
 /* =========================================================
    NOTICE BOARD
@@ -123,10 +128,8 @@ const notices = [
     title: "Namaz Timings",
     description:
       "Timings are displayed on the live TV and on the website. Please check before coming to the masjid.",
-
     image:
-      "https://images.unsplash.com/photo-1600814832809-579119f47045?auto=format&fit=crop&fm=jpg&q=85&w=1600",
-
+      "/images/Farooq (4).jpg",
     link: "",
   },
 
@@ -134,19 +137,15 @@ const notices = [
     title: "Friday Namaz",
     description:
       "Please make time for Jumu'ah. Arrive 15 min early. Entry from Robertson Road main gate.",
-
-    image: "/images/left-front-day.png",
-
+    image: "/images/left-day.webp",
     link: "",
   },
 
   {
-    title: "Sadaqah Jariyah — Donate a Chair",
+    title: "Gates close early after Isha Salah",
     description:
-      "₹500 per chair, your name inscribed. Elderly section seating programme.",
-
-    image: "",
-
+      "Gates will be closed 20 minutes after Isha Salah. Please plan your visit accordingly.",
+    image: "/images/left-night.webp",
     link: "",
   },
 
@@ -154,13 +153,10 @@ const notices = [
     title: "Follow us on Instagram",
     description:
       "@masjidefaarooq — daily prayer times, updates and announcements.",
-
     image: "/images/insta.png",
-
     link: "https://www.instagram.com/masjidefarooq/",
   },
 ];
-
 
 /* =========================================================
    CARD ROUTING
@@ -170,13 +166,17 @@ const openCardLink = (link) => {
   if (!link) return;
 
   if (link.startsWith("http")) {
-    window.open(link, "_blank", "noopener,noreferrer");
+    window.open(
+      link,
+      "_blank",
+      "noopener,noreferrer",
+    );
+
     return;
   }
 
   window.location.href = link;
 };
-
 
 /* =========================================================
    TODAY
@@ -189,30 +189,48 @@ const today = new Intl.DateTimeFormat("en-GB", {
   year: "numeric",
 }).format(new Date());
 
-
 /* =========================================================
    HERO PARALLAX
    ========================================================= */
 
 const heroVideo = ref(null);
 const heroSection = ref(null);
-
 let rafId = null;
 
 const updateHeroParallax = () => {
-  if (!heroVideo.value || !heroSection.value) return;
+  if (
+    !heroVideo.value ||
+    !heroSection.value
+  ) {
+    return;
+  }
 
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  if (
+    window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches
+  ) {
     heroVideo.value.style.transform = "";
     return;
   }
 
-  const rect = heroSection.value.getBoundingClientRect();
+  const rect =
+    heroSection.value.getBoundingClientRect();
 
-  if (rect.bottom < 0 || rect.top > window.innerHeight) return;
+  if (
+    rect.bottom < 0 ||
+    rect.top > window.innerHeight
+  ) {
+    return;
+  }
 
-  const progress = -rect.top / window.innerHeight;
-  const offset = Math.max(-28, Math.min(28, progress * 55));
+  const progress =
+    -rect.top / window.innerHeight;
+
+  const offset = Math.max(
+    -28,
+    Math.min(28, progress * 55),
+  );
 
   heroVideo.value.style.transform =
     `translate3d(0, ${offset}px, 0) scale(1.045)`;
@@ -231,15 +249,34 @@ onMounted(() => {
   updateHeroParallax();
   updateActivePrayer();
 
-  prayerTimerId = window.setInterval(updateActivePrayer, 30 * 1000);
+  prayerTimerId = window.setInterval(
+    updateActivePrayer,
+    30 * 1000,
+  );
 
-  window.addEventListener("scroll", handleHeroScroll, { passive: true });
-  window.addEventListener("resize", handleHeroScroll, { passive: true });
+  window.addEventListener(
+    "scroll",
+    handleHeroScroll,
+    { passive: true },
+  );
+
+  window.addEventListener(
+    "resize",
+    handleHeroScroll,
+    { passive: true },
+  );
 });
 
 onBeforeUnmount(() => {
-  window.removeEventListener("scroll", handleHeroScroll);
-  window.removeEventListener("resize", handleHeroScroll);
+  window.removeEventListener(
+    "scroll",
+    handleHeroScroll,
+  );
+
+  window.removeEventListener(
+    "resize",
+    handleHeroScroll,
+  );
 
   if (rafId) {
     cancelAnimationFrame(rafId);
@@ -253,9 +290,7 @@ onBeforeUnmount(() => {
 });
 </script>
 
-
 <template>
-
   <main>
 
     <!-- =====================================================
@@ -280,7 +315,10 @@ onBeforeUnmount(() => {
           preload="metadata"
           aria-hidden="true"
         >
-          <source src="/videos/hero.mp4" type="video/mp4" />
+          <source
+            src="/videos/hero.mp4"
+            type="video/mp4"
+          />
         </video>
 
         <div class="hero-overlay" />
@@ -354,12 +392,10 @@ onBeforeUnmount(() => {
           </div>
 
           <div class="section-lead prayer-intro">
-
             <p>
               The five daily prayers are the rhythm
               of the masjid. Find today's timings below.
             </p>
-
           </div>
 
           <div class="prayer-grid">
@@ -368,9 +404,13 @@ onBeforeUnmount(() => {
               v-for="(p, index) in prayers"
               :key="p[0]"
               class="prayer"
-              :class="{ active: p[0] === activePrayer }"
+              :class="{
+                active: p[0] === activePrayer,
+              }"
               :aria-current="
-                p[0] === activePrayer ? 'time' : undefined
+                p[0] === activePrayer
+                  ? 'time'
+                  : undefined
               "
             >
 
@@ -380,13 +420,17 @@ onBeforeUnmount(() => {
                   0{{ index + 1 }}
                 </span>
 
-                <p>{{ p[0] }}</p>
+                <p>
+                  {{ p[0] }}
+                </p>
 
               </div>
 
               <strong>
                 {{ p[1] }}
-                <small>{{ p[2] }}</small>
+                <small>
+                  {{ p[2] }}
+                </small>
               </strong>
 
               <span
@@ -493,9 +537,19 @@ onBeforeUnmount(() => {
             v-for="(a, index) in announcements"
             :key="a.title"
             class="announcement"
-            :class="{ 'is-clickable': a.link }"
-            :role="a.link ? 'link' : undefined"
-            :tabindex="a.link ? 0 : undefined"
+            :class="{
+              'is-clickable': a.link,
+            }"
+            :role="
+              a.link
+                ? 'link'
+                : undefined
+            "
+            :tabindex="
+              a.link
+                ? 0
+                : undefined
+            "
             @click="openCardLink(a.link)"
             @keydown.enter="openCardLink(a.link)"
           >
@@ -510,7 +564,10 @@ onBeforeUnmount(() => {
               <!-- VIDEO -->
 
               <video
-                v-if="a.mediaType === 'video' && a.media"
+                v-if="
+                  a.mediaType === 'video' &&
+                  a.media
+                "
                 :src="a.media"
                 class="announcement-img"
                 autoplay
@@ -525,7 +582,10 @@ onBeforeUnmount(() => {
               <!-- IMAGE -->
 
               <img
-                v-else-if="a.mediaType === 'image' && a.media"
+                v-else-if="
+                  a.mediaType === 'image' &&
+                  a.media
+                "
                 :src="a.media"
                 :alt="a.title"
                 class="announcement-img"
@@ -540,7 +600,15 @@ onBeforeUnmount(() => {
                 class="announcement-placeholder"
                 aria-hidden="true"
               >
-                <span>Image / Video</span>
+
+                <span class="placeholder-mark">
+                  ✦
+                </span>
+
+                <span class="placeholder-label">
+                  Coming Soon
+                </span>
+
               </div>
 
 
@@ -629,9 +697,19 @@ onBeforeUnmount(() => {
             v-for="(n, index) in notices"
             :key="n.title"
             class="notice"
-            :class="{ 'is-clickable': n.link }"
-            :role="n.link ? 'link' : undefined"
-            :tabindex="n.link ? 0 : undefined"
+            :class="{
+              'is-clickable': n.link,
+            }"
+            :role="
+              n.link
+                ? 'link'
+                : undefined
+            "
+            :tabindex="
+              n.link
+                ? 0
+                : undefined
+            "
             @click="openCardLink(n.link)"
             @keydown.enter="openCardLink(n.link)"
           >
@@ -655,7 +733,9 @@ onBeforeUnmount(() => {
                 class="notice-placeholder"
                 aria-hidden="true"
               >
-                <span>Image</span>
+                <span>
+                  Image
+                </span>
               </div>
 
             </div>
@@ -733,10 +813,15 @@ onBeforeUnmount(() => {
           />
 
           <p>
-            Masjid E Farooq was built for the people of Fraser Town - a place to pray, gather, and belong.
-            Founded by Mohammed Fuzail Farook, it follows the Ahle Sunnat Wa Jama'at, Hanafi tradition.
-            After years of planning and community effort, it opened its doors on the 1st of January 2026.
-            This masjid is for everyone the young, the old, and all who seek it.
+            Masjid E Farooq was built for the people
+            of Fraser Town - a place to pray, gather,
+            and belong. Founded by Mohammed Fuzail
+            Farook, it follows the Ahle Sunnat Wa
+            Jama'at, Hanafi tradition. After years of
+            planning and community effort, it opened
+            its doors on the 1st of January 2026.
+            This masjid is for everyone the young,
+            the old, and all who seek it.
           </p>
 
           <div class="story-meta">
@@ -762,7 +847,7 @@ onBeforeUnmount(() => {
         </article>
 
 
-        <!-- Plaque-frame image — matches About page exactly -->
+        <!-- Plaque-frame image -->
 
         <aside class="story-image-card">
 
@@ -797,10 +882,9 @@ onBeforeUnmount(() => {
             title="The Masjid"
           />
 
-          <!-- Replace # with your future Gallery page -->
           <a
             class="view-all"
-            href="#"
+            href="/gallery"
           >
             View all →
           </a>
@@ -924,9 +1008,7 @@ onBeforeUnmount(() => {
     </section>
 
   </main>
-
 </template>
-
 
 <style scoped>
 
@@ -946,19 +1028,13 @@ onBeforeUnmount(() => {
 .hero {
   position: sticky;
   top: 0;
-
   height: 100svh;
   min-height: 720px;
-
   display: grid;
   place-items: center;
-
   overflow: hidden;
-
   background: var(--surface);
-
   isolation: isolate;
-
   z-index: 0;
 }
 
@@ -969,19 +1045,13 @@ onBeforeUnmount(() => {
 
 .hero-video {
   position: absolute;
-
   top: -3%;
   left: -3%;
-
   width: 106%;
   height: 106%;
-
   object-fit: cover;
-
   z-index: 0;
-
   will-change: transform;
-
   transform:
     translate3d(0, 0, 0)
     scale(1.045);
@@ -995,7 +1065,6 @@ onBeforeUnmount(() => {
 .hero-overlay {
   position: absolute;
   inset: 0;
-
   z-index: 1;
 
   background:
@@ -1018,7 +1087,6 @@ onBeforeUnmount(() => {
 .hero-vignette {
   position: absolute;
   inset: 0;
-
   z-index: 1;
 
   background:
@@ -1038,7 +1106,6 @@ onBeforeUnmount(() => {
 
 .hero-content {
   position: relative;
-
   z-index: 4;
 
   width: 100%;
@@ -1058,11 +1125,13 @@ onBeforeUnmount(() => {
 .hero-brand-card {
   position: relative;
 
-  width: min(560px, calc(100% - 64px));
+  width:
+    min(560px, calc(100% - 64px));
 
   min-height: 270px;
 
-  padding: 38px 54px 34px;
+  padding:
+    38px 54px 34px;
 
   display: flex;
   flex-direction: column;
@@ -1087,23 +1156,26 @@ onBeforeUnmount(() => {
 
 .hero-brand-tile {
   position: absolute;
-
   inset: 0;
-
   z-index: -1;
 
   border-radius: 20px;
 
-  background: rgba(20, 18, 14, 0.40);
+  background:
+    rgba(20, 18, 14, 0.40);
 
-  border: 1px solid rgba(210, 164, 79, 0.28);
+  border:
+    1px solid
+    rgba(210, 164, 79, 0.28);
 
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
 
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.06),
-    0 25px 80px rgba(0, 0, 0, 0.22);
+    inset 0 1px 0
+      rgba(255, 255, 255, 0.06),
+    0 25px 80px
+      rgba(0, 0, 0, 0.22);
 
   animation:
     hero-tile-out
@@ -1120,10 +1192,10 @@ onBeforeUnmount(() => {
 
 .hero-basmala {
   position: relative;
-
   z-index: 2;
 
-  margin: 0 0 18px;
+  margin:
+    0 0 18px;
 
   color: var(--gold);
 
@@ -1151,10 +1223,10 @@ onBeforeUnmount(() => {
   display: block;
 
   position: relative;
-
   z-index: 2;
 
-  width: min(390px, 72%);
+  width:
+    min(390px, 72%);
 
   height: auto;
 
@@ -1183,7 +1255,6 @@ onBeforeUnmount(() => {
 
 .hero-sub {
   position: relative;
-
   z-index: 2;
 
   margin-top: 14px;
@@ -1196,7 +1267,8 @@ onBeforeUnmount(() => {
 
   text-transform: uppercase;
 
-  color: rgba(245, 239, 228, 0.62);
+  color:
+    rgba(245, 239, 228, 0.62);
 
   animation:
     hero-support-fade
@@ -1213,18 +1285,17 @@ onBeforeUnmount(() => {
 
 .hero-bottom {
   position: absolute;
-
   z-index: 4;
 
   bottom: 70px;
-
   left: 50%;
 
   transform: translateX(-50%);
 
   white-space: nowrap;
 
-  color: rgba(245, 239, 228, 0.62);
+  color:
+    rgba(245, 239, 228, 0.62);
 
   font-size: 9px;
 
@@ -1240,7 +1311,6 @@ onBeforeUnmount(() => {
 
 .scroll-cue {
   position: absolute;
-
   z-index: 4;
 
   bottom: 25px;
@@ -1268,7 +1338,6 @@ onBeforeUnmount(() => {
    ========================================================= */
 
 @keyframes hero-card-in {
-
   from {
     opacity: 0;
     transform: translateY(28px);
@@ -1278,12 +1347,10 @@ onBeforeUnmount(() => {
     opacity: 1;
     transform: translateY(0);
   }
-
 }
 
 
 @keyframes hero-basmala-sequence {
-
   0% {
     opacity: 0;
     transform: translateY(8px);
@@ -1303,31 +1370,32 @@ onBeforeUnmount(() => {
     opacity: 0;
     transform: translateY(-4px);
   }
-
 }
 
 
 @keyframes hero-logo-in {
-
   from {
     opacity: 0;
-    transform: scale(0.92) translateY(12px);
+    transform:
+      scale(0.92)
+      translateY(12px);
   }
 
   to {
     opacity: 1;
-    transform: scale(1) translateY(0);
+    transform:
+      scale(1)
+      translateY(0);
   }
-
 }
 
 
 @keyframes hero-tile-out {
-
   0% {
     opacity: 1;
 
-    background: rgba(20, 18, 14, 0.40);
+    background:
+      rgba(20, 18, 14, 0.40);
 
     border-color:
       rgba(210, 164, 79, 0.28);
@@ -1336,8 +1404,10 @@ onBeforeUnmount(() => {
     -webkit-backdrop-filter: blur(10px);
 
     box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.06),
-      0 25px 80px rgba(0, 0, 0, 0.22);
+      inset 0 1px 0
+        rgba(255, 255, 255, 0.06),
+      0 25px 80px
+        rgba(0, 0, 0, 0.22);
   }
 
   100% {
@@ -1352,29 +1422,35 @@ onBeforeUnmount(() => {
 
     box-shadow: none;
   }
-
 }
 
 
 @keyframes hero-logo-watermark {
-
   0% {
-    width: min(390px, 72%);
+    width:
+      min(390px, 72%);
+
     opacity: 1;
-    transform: translateY(0) scale(1);
+
+    transform:
+      translateY(0)
+      scale(1);
   }
 
   100% {
-    width: min(250px, 45%);
-    opacity: 0.25;
-    transform: translateY(90px) scale(0.72);
-  }
+    width:
+      min(250px, 45%);
 
+    opacity: 0.25;
+
+    transform:
+      translateY(90px)
+      scale(0.72);
+  }
 }
 
 
 @keyframes hero-support-fade {
-
   0% {
     opacity: 0.85;
   }
@@ -1382,12 +1458,10 @@ onBeforeUnmount(() => {
   100% {
     opacity: 0;
   }
-
 }
 
 
 @keyframes pulse {
-
   0%,
   100% {
     opacity: 0.2;
@@ -1396,7 +1470,6 @@ onBeforeUnmount(() => {
   50% {
     opacity: 0.8;
   }
-
 }
 
 
@@ -1406,13 +1479,14 @@ onBeforeUnmount(() => {
 
 .prayers-cover {
   position: relative;
-
   z-index: 2;
 
-  border-radius: 24px 24px 0 0;
+  border-radius:
+    24px 24px 0 0;
 
   box-shadow:
-    0 -12px 48px rgba(0, 0, 0, 0.35);
+    0 -12px 48px
+      rgba(0, 0, 0, 0.35);
 }
 
 
@@ -1421,12 +1495,12 @@ onBeforeUnmount(() => {
    ========================================================= */
 
 .content {
-  width: min(1380px, calc(100% - 96px));
+  width:
+    min(1380px, calc(100% - 96px));
 
   margin-inline: auto;
 
   position: relative;
-
   z-index: 2;
 }
 
@@ -1459,7 +1533,8 @@ onBeforeUnmount(() => {
 
 .date b,
 .cms {
-  padding: 6px 9px;
+  padding:
+    6px 9px;
 
   border-radius: 999px;
 
@@ -1526,7 +1601,6 @@ onBeforeUnmount(() => {
   min-height: 260px;
 
   display: flex;
-
   flex-direction: column;
 
   padding: 26px;
@@ -1539,13 +1613,14 @@ onBeforeUnmount(() => {
     1px solid
     rgba(184, 131, 42, 0.16);
 
-  border-radius: var(--radius-lg);
+  border-radius:
+    var(--radius-lg);
 
   color: var(--text-light);
 
   box-shadow:
     0 8px 30px
-    rgba(40, 32, 22, 0.08);
+      rgba(40, 32, 22, 0.08);
 
   transition:
     transform 0.45s
@@ -1571,7 +1646,9 @@ onBeforeUnmount(() => {
   color:
     rgba(245, 239, 228, 0.32);
 
-  font-family: "Inter", sans-serif;
+  font-family:
+    "Inter",
+    sans-serif;
 
   font-size: 9px;
 
@@ -1582,7 +1659,9 @@ onBeforeUnmount(() => {
 .prayer p {
   color: var(--text-light);
 
-  font-family: "Inter", sans-serif;
+  font-family:
+    "Inter",
+    sans-serif;
 
   font-size: 10px;
 
@@ -1607,7 +1686,9 @@ onBeforeUnmount(() => {
 
   color: #ffffff;
 
-  font-family: "Inter", sans-serif;
+  font-family:
+    "Inter",
+    sans-serif;
 
   font-size:
     clamp(42px, 5vw, 62px);
@@ -1628,7 +1709,9 @@ onBeforeUnmount(() => {
   color:
     rgba(255, 255, 255, 0.62);
 
-  font-family: "Inter", sans-serif;
+  font-family:
+    "Inter",
+    sans-serif;
 
   font-size: 9px;
 
@@ -1688,10 +1771,10 @@ onBeforeUnmount(() => {
   position: absolute;
 
   top: 16px;
-
   left: 50%;
 
-  transform: translateX(-50%);
+  transform:
+    translateX(-50%);
 
   padding:
     5px 10px 5px 8px;
@@ -1712,7 +1795,9 @@ onBeforeUnmount(() => {
   color:
     rgba(20, 18, 14, 0.88);
 
-  font-family: "Inter", sans-serif;
+  font-family:
+    "Inter",
+    sans-serif;
 
   font-size: 8px;
 
@@ -1751,7 +1836,6 @@ onBeforeUnmount(() => {
 
 
 @keyframes live-pulse {
-
   0%,
   100% {
     box-shadow:
@@ -1768,7 +1852,6 @@ onBeforeUnmount(() => {
       0 0 14px 4px
         rgba(184, 131, 42, 0.55);
   }
-
 }
 
 
@@ -1820,7 +1903,8 @@ onBeforeUnmount(() => {
     1px solid
     rgba(184, 131, 42, 0.28);
 
-  border-radius: var(--radius-md);
+  border-radius:
+    var(--radius-md);
 
   color: var(--text-light);
 
@@ -1844,7 +1928,9 @@ onBeforeUnmount(() => {
 
   color: #D2A44F;
 
-  font-family: "Inter", sans-serif;
+  font-family:
+    "Inter",
+    sans-serif;
 
   font-size: 10px;
 
@@ -1863,7 +1949,9 @@ onBeforeUnmount(() => {
 
   color: var(--text-faint);
 
-  font-family: "Inter", sans-serif;
+  font-family:
+    "Inter",
+    sans-serif;
 
   font-size: 10px;
 
@@ -1880,7 +1968,9 @@ onBeforeUnmount(() => {
 
   color: var(--text-light);
 
-  font-family: "Inter", sans-serif;
+  font-family:
+    "Inter",
+    sans-serif;
 
   font-size: 13px;
 
@@ -1908,7 +1998,9 @@ onBeforeUnmount(() => {
 
   color: var(--gold);
 
-  font-family: "Inter", sans-serif;
+  font-family:
+    "Inter",
+    sans-serif;
 
   font-size: 18px;
 
@@ -1951,11 +2043,12 @@ onBeforeUnmount(() => {
     1px solid
     rgba(62, 54, 40, 0.12);
 
-  border-radius: var(--radius-lg);
+  border-radius:
+    var(--radius-lg);
 
   box-shadow:
     0 5px 25px
-    rgba(40, 32, 22, 0.05);
+      rgba(40, 32, 22, 0.05);
 
   transition:
     transform 0.5s
@@ -1994,17 +2087,21 @@ onBeforeUnmount(() => {
       transparent 40%,
       rgba(0, 0, 0, 0.5)
     );
+
+  pointer-events: none;
 }
 
 
 .announcement-img {
   position: absolute;
+
   inset: 0;
 
   width: 100%;
   height: 100%;
 
   object-fit: contain;
+
   object-position: center;
 
   display: block;
@@ -2013,30 +2110,156 @@ onBeforeUnmount(() => {
 }
 
 
+/* =========================================================
+   UPDATED EMPTY ANNOUNCEMENT MEDIA
+   ========================================================= */
+
 .announcement-placeholder {
   position: absolute;
 
   inset: 0;
 
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  justify-content: center;
+
+  overflow: hidden;
+
+  background:
+    radial-gradient(
+      circle at 50% 45%,
+      rgba(184, 131, 42, 0.14),
+      transparent 32%
+    ),
+    linear-gradient(
+      135deg,
+      #211d17 0%,
+      #15130f 48%,
+      #1d1914 100%
+    );
+
+  color:
+    rgba(210, 164, 79, 0.6);
+}
+
+
+/*
+  Subtle geometric pattern.
+  Keeps the empty card visually rich
+  without making it look like a fake photograph.
+*/
+
+.announcement-placeholder::before {
+  content: "";
+
+  position: absolute;
+
+  inset: 0;
+
+  background-image:
+    linear-gradient(
+      45deg,
+      transparent 46%,
+      rgba(210, 164, 79, 0.055) 47%,
+      rgba(210, 164, 79, 0.055) 53%,
+      transparent 54%
+    ),
+    linear-gradient(
+      -45deg,
+      transparent 46%,
+      rgba(210, 164, 79, 0.055) 47%,
+      rgba(210, 164, 79, 0.055) 53%,
+      transparent 54%
+    );
+
+  background-size:
+    42px 42px;
+
+  opacity: 0.55;
+}
+
+
+/*
+  Soft inner frame / glow.
+*/
+
+.announcement-placeholder::after {
+  content: "";
+
+  position: absolute;
+
+  inset: 12%;
+
+  border:
+    1px solid
+    rgba(210, 164, 79, 0.12);
+
+  border-radius: 50%;
+
+  box-shadow:
+    0 0 80px
+      rgba(184, 131, 42, 0.08);
+}
+
+
+/*
+  Small central ornament.
+*/
+
+.placeholder-mark {
+  position: relative;
+
+  z-index: 2;
+
+  width: 42px;
+  height: 42px;
+
   display: grid;
 
   place-items: center;
 
-  background:
-    linear-gradient(
-      135deg,
-      rgba(184, 131, 42, 0.07),
-      rgba(20, 18, 14, 0.08)
-    );
+  border:
+    1px solid
+    rgba(210, 164, 79, 0.3);
+
+  border-radius: 50%;
 
   color:
-    rgba(107, 94, 69, 0.45);
+    rgba(210, 164, 79, 0.72);
+
+  font-size: 14px;
+
+  line-height: 1;
+}
+
+
+/*
+  Small editorial label.
+*/
+
+.placeholder-label {
+  position: relative;
+
+  z-index: 2;
+
+  margin-top: 14px;
+
+  color:
+    rgba(245, 239, 228, 0.42);
+
+  font-family:
+    "Inter",
+    sans-serif;
 
   font-size: 8px;
 
-  font-weight: 600;
+  font-weight: 500;
 
-  letter-spacing: 0.12em;
+  letter-spacing: 0.18em;
 
   text-transform: uppercase;
 }
@@ -2050,7 +2273,8 @@ onBeforeUnmount(() => {
   top: 18px;
   left: 18px;
 
-  padding: 7px 10px;
+  padding:
+    7px 10px;
 
   border-radius: 999px;
 
@@ -2085,7 +2309,8 @@ onBeforeUnmount(() => {
     rgba(255, 255, 255, 0.65);
 
   font:
-    20px "Cormorant Garamond",
+    20px
+    "Cormorant Garamond",
     serif;
 }
 
@@ -2093,7 +2318,8 @@ onBeforeUnmount(() => {
 .announcement-copy {
   position: relative;
 
-  padding: 26px 26px 32px;
+  padding:
+    26px 26px 32px;
 }
 
 
@@ -2181,7 +2407,8 @@ onBeforeUnmount(() => {
     1px solid
     rgba(62, 54, 40, 0.1);
 
-  border-radius: var(--radius-lg);
+  border-radius:
+    var(--radius-lg);
 
   transition:
     transform 0.4s ease,
@@ -2232,7 +2459,9 @@ onBeforeUnmount(() => {
 
   font-size: 9px;
 
-  font-family: "Inter", sans-serif;
+  font-family:
+    "Inter",
+    sans-serif;
 
   letter-spacing: 0.1em;
 
@@ -2245,7 +2474,8 @@ onBeforeUnmount(() => {
 .notice-copy {
   position: relative;
 
-  padding: 26px 28px;
+  padding:
+    26px 28px;
 }
 
 
@@ -2268,7 +2498,8 @@ onBeforeUnmount(() => {
   color: #ffffff;
 
   font:
-    500 18px "Inter",
+    500 18px
+    "Inter",
     sans-serif;
 
   line-height: 1.3;
@@ -2365,7 +2596,8 @@ onBeforeUnmount(() => {
     1px solid
     rgba(255, 255, 255, 0.08);
 
-  border-radius: var(--radius-lg);
+  border-radius:
+    var(--radius-lg);
 }
 
 
@@ -2375,7 +2607,8 @@ onBeforeUnmount(() => {
   top: 30px;
   right: 34px;
 
-  color: rgba(210, 164, 79, 0.3);
+  color:
+    rgba(210, 164, 79, 0.3);
 
   font:
     20px
@@ -2387,7 +2620,8 @@ onBeforeUnmount(() => {
 .story-card > p {
   max-width: 560px;
 
-  margin: 28px 0;
+  margin:
+    28px 0;
 
   color:
     rgba(245, 239, 228, 0.68);
@@ -2446,7 +2680,6 @@ onBeforeUnmount(() => {
 
 /* =========================================================
    STORY IMAGE — PLAQUE FRAME
-   Matches About page .story-image-card exactly
    ========================================================= */
 
 .story-image-card {
@@ -2456,18 +2689,24 @@ onBeforeUnmount(() => {
 
   background: var(--surface);
 
-  border: 1px solid var(--gold);
+  border:
+    1px solid
+    var(--gold);
 
-  border-radius: var(--radius-lg);
+  border-radius:
+    var(--radius-lg);
 
   overflow: hidden;
 
   padding: 14px;
 
   box-shadow:
-    inset 0 0 0 2px var(--surface),
-    inset 0 0 0 3px rgba(184, 131, 42, 0.72),
-    0 14px 50px rgba(40, 32, 22, 0.14);
+    inset 0 0 0 2px
+      var(--surface),
+    inset 0 0 0 3px
+      rgba(184, 131, 42, 0.72),
+    0 14px 50px
+      rgba(40, 32, 22, 0.14);
 
   display: flex;
 
@@ -2476,7 +2715,6 @@ onBeforeUnmount(() => {
   justify-content: center;
 }
 
-/* Inner plaque-style line */
 
 .story-image-card::before {
   content: "";
@@ -2496,6 +2734,7 @@ onBeforeUnmount(() => {
 
   z-index: 2;
 }
+
 
 .story-image-card img {
   position: relative;
@@ -2550,7 +2789,8 @@ onBeforeUnmount(() => {
 
   background: var(--surface);
 
-  border-radius: var(--radius-lg);
+  border-radius:
+    var(--radius-lg);
 
   transition:
     transform 0.5s
@@ -2647,7 +2887,7 @@ onBeforeUnmount(() => {
 
     box-shadow:
       0 20px 50px
-      rgba(40, 32, 22, 0.14);
+        rgba(40, 32, 22, 0.14);
   }
 
 
@@ -2661,7 +2901,7 @@ onBeforeUnmount(() => {
 
     box-shadow:
       0 28px 65px
-      rgba(40, 32, 22, 0.13);
+        rgba(40, 32, 22, 0.13);
   }
 
 
@@ -2676,7 +2916,7 @@ onBeforeUnmount(() => {
 
     box-shadow:
       0 18px 45px
-      rgba(40, 32, 22, 0.10);
+        rgba(40, 32, 22, 0.10);
   }
 
 
@@ -2698,7 +2938,6 @@ onBeforeUnmount(() => {
   .story-link:hover span {
     transform: translateX(6px);
   }
-
 }
 
 
@@ -2763,7 +3002,6 @@ onBeforeUnmount(() => {
   .gallery-row article:first-child {
     grid-row: auto;
   }
-
 }
 
 
@@ -2781,7 +3019,6 @@ onBeforeUnmount(() => {
 
     min-height: auto;
   }
-
 }
 
 
@@ -2804,9 +3041,11 @@ onBeforeUnmount(() => {
 
   .hero-video {
     top: -3%;
+
     left: -4%;
 
     width: 108%;
+
     height: 108%;
   }
 
@@ -2852,16 +3091,23 @@ onBeforeUnmount(() => {
 
     0% {
       width: 78%;
+
       opacity: 1;
-      transform: translateY(0) scale(1);
+
+      transform:
+        translateY(0)
+        scale(1);
     }
 
     100% {
       width: 48%;
-      opacity: 0.25;
-      transform: translateY(70px) scale(0.72);
-    }
 
+      opacity: 0.25;
+
+      transform:
+        translateY(70px)
+        scale(0.72);
+    }
   }
 
 
@@ -2914,7 +3160,6 @@ onBeforeUnmount(() => {
     display: flex;
 
     overflow-x: auto;
-
     overflow-y: hidden;
 
     gap: 14px;
@@ -3236,7 +3481,9 @@ onBeforeUnmount(() => {
 
     color: var(--text-muted);
 
-    font-family: "Inter", sans-serif;
+    font-family:
+      "Inter",
+      sans-serif;
 
     font-size: 9px;
 
@@ -3252,6 +3499,7 @@ onBeforeUnmount(() => {
     position: relative;
 
     width: 34px;
+
     height: 1px;
 
     overflow: hidden;
@@ -3268,6 +3516,7 @@ onBeforeUnmount(() => {
     left: 0;
 
     width: 14px;
+
     height: 1px;
 
     background: var(--gold);
@@ -3297,13 +3546,14 @@ onBeforeUnmount(() => {
 
     0%,
     100% {
-      transform: translateX(0);
+      transform:
+        translateX(0);
     }
 
     50% {
-      transform: translateX(20px);
+      transform:
+        translateX(20px);
     }
-
   }
 
 
@@ -3311,15 +3561,15 @@ onBeforeUnmount(() => {
 
     0%,
     100% {
-      transform: translateX(0);
+      transform:
+        translateX(0);
     }
 
     50% {
-      transform: translateX(4px);
+      transform:
+        translateX(4px);
     }
-
   }
-
 }
 
 
@@ -3364,8 +3614,11 @@ onBeforeUnmount(() => {
 
 
   .hero-logo {
-    width: min(390px, 72%);
+    width:
+      min(390px, 72%);
+
     opacity: 1;
+
     transform: none;
   }
 
@@ -3378,7 +3631,6 @@ onBeforeUnmount(() => {
   .hero-sub {
     opacity: 0.85;
   }
-
 }
 
 </style>

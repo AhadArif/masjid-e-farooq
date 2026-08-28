@@ -7,26 +7,42 @@ import { onBeforeUnmount, onMounted, ref } from "vue";
 
 useSeoMeta({
   title: "Masjid E Farooq — Frazer Town, Bengaluru",
+
   description:
     "Welcome to Masjid E Farooq — a newly opened mosque in the heart of Frazer Town, Bengaluru, Karnataka. Daily prayers, Jumu'ah, events, and community.",
+
   ogTitle: "Masjid E Farooq — Frazer Town, Bengaluru",
+
   ogDescription:
     "A mosque in the heart of Frazer Town, Bengaluru. Daily Salah, Jumu'ah, community events and more.",
+
   ogUrl: "https://masjidefarooq.com/",
   ogType: "website",
   ogImage: "https://masjidefarooq.com/image.png",
   ogLocale: "en_IN",
   ogSiteName: "Masjid E Farooq",
+
   twitterCard: "summary_large_image",
-  twitterTitle: "Masjid E Farooq — Frazer Town, Bengaluru",
+
+  twitterTitle:
+    "Masjid E Farooq — Frazer Town, Bengaluru",
+
   twitterDescription:
     "A mosque in the heart of Frazer Town, Bengaluru. Daily Salah, Jumu'ah, and community events.",
-  twitterImage: "https://masjidefarooq.com/image.png",
+
+  twitterImage:
+    "https://masjidefarooq.com/image.png",
 });
 
 useHead({
-  link: [{ rel: "canonical", href: "https://masjidefarooq.com/" }],
+  link: [
+    {
+      rel: "canonical",
+      href: "https://masjidefarooq.com/",
+    },
+  ],
 });
+
 
 /* =========================================================
    PRAYER TIMES
@@ -42,6 +58,7 @@ const prayers = [
 ];
 
 const activePrayer = ref("Isha");
+
 let prayerTimerId = null;
 
 const prayerToMinutes = ([, time, period]) => {
@@ -49,8 +66,13 @@ const prayerToMinutes = ([, time, period]) => {
 
   let hour = hours;
 
-  if (period === "PM" && hour !== 12) hour += 12;
-  if (period === "AM" && hour === 12) hour = 0;
+  if (period === "PM" && hour !== 12) {
+    hour += 12;
+  }
+
+  if (period === "AM" && hour === 12) {
+    hour = 0;
+  }
 
   return hour * 60 + minutes;
 };
@@ -80,6 +102,7 @@ const updateActivePrayer = () => {
   activePrayer.value = active;
 };
 
+
 /* =========================================================
    ANNOUNCEMENTS
    ========================================================= */
@@ -87,37 +110,72 @@ const updateActivePrayer = () => {
 const announcements = [
   {
     category: "Mawlid",
-    title: "Mawlid-un-Nabi ﷺ Celebration",
-    date: "15 Rabi al-Awwal 1448",
+
+    title:
+      "Mawlid-un-Nabi ﷺ Celebration",
+
+    date:
+      "15 Rabi al-Awwal 1448",
+
     description:
       "Alhamdulillah, Masjid-e-Farooq witnessed a truly beautiful and blessed gathering as Mu-e-Mubarak of our beloved Rasool Allah ﷺ was brought to the Masjid. Filled with Durood-o-Salaam - as hundreds gathered with one emotion: Ishq-e-Rasool ﷺ. A truly beautiful and memorable conclusion to the gathering. May this blessed Mu-e-Mubarak be a source of immense barakah, rahmah and blessings for our Masjid, our families and our entire community, and a means of strengthening the love of Rasool Allah ﷺ in our hearts. Aameen.",
+
     mediaType: "video",
-    media: "/videos/milad.mp4",
-    link: "",
+
+    media:
+      "/videos/milad.mp4",
+
+    /* All announcement cards currently open Events */
+    link:
+      "/events",
   },
 
   {
-    category: "MAJALIS-E-NOOR",
-    title: "SEERAT-E-RASOOL-E-MUKHTAR",
-    date: "Sunday, 30th August 2026",
+    category:
+      "MAJALIS-E-NOOR",
+
+    title:
+      "SEERAT-E-RASOOL-E-MUKHTAR",
+
+    date:
+      "Sunday, 30th August 2026",
+
     description:
       "Immediately after Maghrib Salah. Seerat MCQ's and Prizes for participants who successfully completed the Motivational Programme by maintaining Fajr Jama'at, Isha Jama'am the complete nightly Majlis throughou he 12 days.",
+
     mediaType: "image",
-    media: "/Majlis.jpg",
-    link: "",
+
+    media:
+      "/Majlis.jpg",
+
+    link:
+      "/events",
   },
 
   {
-    category: "Mehfil-E-Darood",
-    title: "Coming Thursday",
-    date: "After · 8:45 PM",
+    category:
+      "Mehfil-E-Darood",
+
+    title:
+      "Coming Thursday",
+
+    date:
+      "After · 8:45 PM",
+
     description:
       "Every Thursday, we gather in love and remembrance to send Durood-o upon our beloved Rasool Allah. But as we are blessed to be in the beautiful days of RABI-UL-AWWAL with our hearts immersed in the SEERAT-E-RASOOL ﷺ, let us make tonight's gathering even more special.",
+
     mediaType: "image",
-    media: "/darood.jpg",
-    link: "",
+
+    /* Empty media intentionally gets the designed placeholder */
+    media:
+      "/darood.jpg",
+
+    link:
+      "/events",
   },
 ];
+
 
 /* =========================================================
    NOTICE BOARD
@@ -125,45 +183,71 @@ const announcements = [
 
 const notices = [
   {
-    title: "Namaz Timings",
+    title:
+      "Namaz Timings",
+
     description:
       "Timings are displayed on the live TV and on the website. Please check before coming to the masjid.",
+
     image:
       "/images/Farooq (4).jpg",
-    link: "",
+
+    link:
+      "",
   },
 
   {
-    title: "Friday Namaz",
+    title:
+      "Friday Namaz",
+
     description:
       "Please make time for Jumu'ah. Arrive 15 min early. Entry from Robertson Road main gate.",
-    image: "/images/left-day.webp",
-    link: "",
+
+    image:
+      "/images/left-day.webp",
+
+    link:
+      "",
   },
 
   {
-    title: "Gates close early after Isha Salah",
+    title:
+      "Gates close early after Isha Salah",
+
     description:
       "Gates will be closed 20 minutes after Isha Salah. Please plan your visit accordingly.",
-    image: "/images/left-night.webp",
-    link: "",
+
+    image:
+      "/images/left-night.webp",
+
+    link:
+      "",
   },
 
   {
-    title: "Follow us on Instagram",
+    title:
+      "Follow us on Instagram",
+
     description:
       "@masjidefaarooq — daily prayer times, updates and announcements.",
-    image: "/images/insta.png",
-    link: "https://www.instagram.com/masjidefarooq/",
+
+    image:
+      "/images/insta.png",
+
+    link:
+      "https://www.instagram.com/masjidefarooq/",
   },
 ];
+
 
 /* =========================================================
    CARD ROUTING
    ========================================================= */
 
 const openCardLink = (link) => {
-  if (!link) return;
+  if (!link) {
+    return;
+  }
 
   if (link.startsWith("http")) {
     window.open(
@@ -178,24 +262,33 @@ const openCardLink = (link) => {
   window.location.href = link;
 };
 
+
 /* =========================================================
    TODAY
    ========================================================= */
 
-const today = new Intl.DateTimeFormat("en-GB", {
-  weekday: "long",
-  day: "numeric",
-  month: "long",
-  year: "numeric",
-}).format(new Date());
+const today =
+  new Intl.DateTimeFormat("en-GB", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  }).format(new Date());
+
 
 /* =========================================================
-   HERO PARALLAX
+   HERO
    ========================================================= */
 
-const heroVideoSrc = "/videos/hero.mp4";
-const heroVideo = ref(null);
-const heroSection = ref(null);
+const heroVideoSrc =
+  "/videos/hero.mp4";
+
+const heroVideo =
+  ref(null);
+
+const heroSection =
+  ref(null);
+
 let rafId = null;
 
 const updateHeroParallax = () => {
@@ -212,6 +305,23 @@ const updateHeroParallax = () => {
     ).matches
   ) {
     heroVideo.value.style.transform = "";
+
+    return;
+  }
+
+  /*
+   * Mobile intentionally does not use
+   * parallax because the video is shown
+   * at its natural aspect ratio.
+   */
+  if (
+    window.matchMedia(
+      "(max-width: 767px)",
+    ).matches
+  ) {
+    heroVideo.value.style.transform =
+      "translate3d(0, 0, 0)";
+
     return;
   }
 
@@ -226,45 +336,60 @@ const updateHeroParallax = () => {
   }
 
   const progress =
-    -rect.top / window.innerHeight;
+    -rect.top /
+    window.innerHeight;
 
-  const offset = Math.max(
-    -28,
-    Math.min(28, progress * 55),
-  );
+  const offset =
+    Math.max(
+      -28,
+      Math.min(
+        28,
+        progress * 55,
+      ),
+    );
 
   heroVideo.value.style.transform =
     `translate3d(0, ${offset}px, 0) scale(1.045)`;
 };
 
 const handleHeroScroll = () => {
-  if (rafId) return;
+  if (rafId) {
+    return;
+  }
 
-  rafId = requestAnimationFrame(() => {
-    updateHeroParallax();
-    rafId = null;
-  });
+  rafId =
+    requestAnimationFrame(() => {
+      updateHeroParallax();
+
+      rafId = null;
+    });
 };
 
 onMounted(() => {
   updateHeroParallax();
+
   updateActivePrayer();
 
-  prayerTimerId = window.setInterval(
-    updateActivePrayer,
-    30 * 1000,
-  );
+  prayerTimerId =
+    window.setInterval(
+      updateActivePrayer,
+      30 * 1000,
+    );
 
   window.addEventListener(
     "scroll",
     handleHeroScroll,
-    { passive: true },
+    {
+      passive: true,
+    },
   );
 
   window.addEventListener(
     "resize",
     handleHeroScroll,
-    { passive: true },
+    {
+      passive: true,
+    },
   );
 });
 
@@ -281,17 +406,23 @@ onBeforeUnmount(() => {
 
   if (rafId) {
     cancelAnimationFrame(rafId);
+
     rafId = null;
   }
 
   if (prayerTimerId) {
-    window.clearInterval(prayerTimerId);
+    window.clearInterval(
+      prayerTimerId,
+    );
+
     prayerTimerId = null;
   }
 });
 </script>
 
+
 <template>
+
   <main>
 
     <!-- =====================================================
@@ -316,16 +447,20 @@ onBeforeUnmount(() => {
           preload="metadata"
           aria-hidden="true"
         >
+
           <source
             :src="heroVideoSrc"
             type="video/mp4"
           />
+
         </video>
 
         <div class="hero-overlay" />
+
         <div class="hero-vignette" />
 
         <FlutedPanel side="left" />
+
         <FlutedPanel side="right" />
 
         <div class="hero-content">
@@ -337,7 +472,9 @@ onBeforeUnmount(() => {
               aria-hidden="true"
             />
 
-            <p class="hero-basmala arabic">
+            <p
+              class="hero-basmala arabic"
+            >
               بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم
             </p>
 
@@ -374,6 +511,7 @@ onBeforeUnmount(() => {
       >
 
         <FlutedPanel side="left" />
+
         <FlutedPanel side="right" />
 
         <div class="content">
@@ -386,17 +524,28 @@ onBeforeUnmount(() => {
             />
 
             <div class="date">
-              <span>{{ today }}</span>
-              <b>CMS</b>
+
+              <span>
+                {{ today }}
+              </span>
+
+              <b>
+                CMS
+              </b>
+
             </div>
 
           </div>
 
-          <div class="section-lead prayer-intro">
+          <div
+            class="section-lead prayer-intro"
+          >
+
             <p>
               The five daily prayers are the rhythm
               of the masjid. Find today's timings below.
             </p>
+
           </div>
 
           <div class="prayer-grid">
@@ -406,7 +555,8 @@ onBeforeUnmount(() => {
               :key="p[0]"
               class="prayer"
               :class="{
-                active: p[0] === activePrayer,
+                active:
+                  p[0] === activePrayer,
               }"
               :aria-current="
                 p[0] === activePrayer
@@ -428,21 +578,31 @@ onBeforeUnmount(() => {
               </div>
 
               <strong>
+
                 {{ p[1] }}
+
                 <small>
                   {{ p[2] }}
                 </small>
+
               </strong>
 
               <span
                 v-if="p[0] === activePrayer"
                 class="prayer-now"
               >
-                <span class="prayer-now-dot" />
+
+                <span
+                  class="prayer-now-dot"
+                />
+
                 LIVE
+
               </span>
 
-              <span class="prayer-accent" />
+              <span
+                class="prayer-accent"
+              />
 
             </article>
 
@@ -453,7 +613,9 @@ onBeforeUnmount(() => {
             aria-hidden="true"
           >
 
-            <span class="carousel-hint-line">
+            <span
+              class="carousel-hint-line"
+            >
               <span />
             </span>
 
@@ -461,7 +623,9 @@ onBeforeUnmount(() => {
               Swipe to explore
             </span>
 
-            <span class="carousel-hint-arrow">
+            <span
+              class="carousel-hint-arrow"
+            >
               →
             </span>
 
@@ -539,7 +703,8 @@ onBeforeUnmount(() => {
             :key="a.title"
             class="announcement"
             :class="{
-              'is-clickable': a.link,
+              'is-clickable':
+                a.link,
             }"
             :role="
               a.link
@@ -551,13 +716,23 @@ onBeforeUnmount(() => {
                 ? 0
                 : undefined
             "
-            @click="openCardLink(a.link)"
-            @keydown.enter="openCardLink(a.link)"
+            @click="
+              openCardLink(a.link)
+            "
+            @keydown.enter="
+              openCardLink(a.link)
+            "
           >
+
+            <!-- =================================================
+                 MEDIA
+                 ================================================= -->
 
             <div class="image-box">
 
-              <span class="announcement-tag">
+              <span
+                class="announcement-tag"
+              >
                 {{ a.category }}
               </span>
 
@@ -594,7 +769,7 @@ onBeforeUnmount(() => {
               />
 
 
-              <!-- EMPTY MEDIA PLACEHOLDER -->
+              <!-- EMPTY MEDIA -->
 
               <div
                 v-else
@@ -602,25 +777,37 @@ onBeforeUnmount(() => {
                 aria-hidden="true"
               >
 
-                <span class="placeholder-mark">
+                <span
+                  class="placeholder-mark"
+                >
                   ✦
                 </span>
 
-                <span class="placeholder-label">
-                  Coming Soon
+                <span
+                  class="placeholder-label"
+                >
+                  Image / Video
                 </span>
 
               </div>
 
 
-              <span class="announcement-number">
+              <span
+                class="announcement-number"
+              >
                 0{{ index + 1 }}
               </span>
 
             </div>
 
 
-            <div class="announcement-copy">
+            <!-- =================================================
+                 COPY
+                 ================================================= -->
+
+            <div
+              class="announcement-copy"
+            >
 
               <time>
                 {{ a.date }}
@@ -634,7 +821,15 @@ onBeforeUnmount(() => {
                 {{ a.description }}
               </p>
 
-              <span class="card-arrow">
+              <!-- CLICK CTA -->
+
+              <span
+                v-if="a.link"
+                class="card-arrow"
+              >
+                <span>
+                  Click here
+                </span>
                 →
               </span>
 
@@ -649,7 +844,9 @@ onBeforeUnmount(() => {
           aria-hidden="true"
         >
 
-          <span class="carousel-hint-line">
+          <span
+            class="carousel-hint-line"
+          >
             <span />
           </span>
 
@@ -657,7 +854,9 @@ onBeforeUnmount(() => {
             Swipe to explore
           </span>
 
-          <span class="carousel-hint-arrow">
+          <span
+            class="carousel-hint-arrow"
+          >
             →
           </span>
 
@@ -672,9 +871,12 @@ onBeforeUnmount(() => {
          NOTICE BOARD
          ===================================================== -->
 
-    <section class="notices section-shell">
+    <section
+      class="notices section-shell"
+    >
 
       <FlutedPanel side="left" />
+
       <FlutedPanel side="right" />
 
       <div class="content">
@@ -699,7 +901,8 @@ onBeforeUnmount(() => {
             :key="n.title"
             class="notice"
             :class="{
-              'is-clickable': n.link,
+              'is-clickable':
+                n.link,
             }"
             :role="
               n.link
@@ -711,13 +914,19 @@ onBeforeUnmount(() => {
                 ? 0
                 : undefined
             "
-            @click="openCardLink(n.link)"
-            @keydown.enter="openCardLink(n.link)"
+            @click="
+              openCardLink(n.link)
+            "
+            @keydown.enter="
+              openCardLink(n.link)
+            "
           >
 
             <div class="notice-image">
 
-              <span class="notice-number">
+              <span
+                class="notice-number"
+              >
                 0{{ index + 1 }}
               </span>
 
@@ -741,10 +950,11 @@ onBeforeUnmount(() => {
 
             </div>
 
-
             <div class="notice-copy">
 
-              <span class="notice-label">
+              <span
+                class="notice-label"
+              >
                 Notice
               </span>
 
@@ -756,7 +966,13 @@ onBeforeUnmount(() => {
                 {{ n.description }}
               </p>
 
-              <span class="card-arrow">
+              <span
+                v-if="n.link"
+                class="card-arrow"
+              >
+                <span>
+                  Click here
+                </span>
                 →
               </span>
 
@@ -771,7 +987,9 @@ onBeforeUnmount(() => {
           aria-hidden="true"
         >
 
-          <span class="carousel-hint-line">
+          <span
+            class="carousel-hint-line"
+          >
             <span />
           </span>
 
@@ -779,7 +997,9 @@ onBeforeUnmount(() => {
             Swipe to explore
           </span>
 
-          <span class="carousel-hint-arrow">
+          <span
+            class="carousel-hint-arrow"
+          >
             →
           </span>
 
@@ -799,11 +1019,17 @@ onBeforeUnmount(() => {
       class="story section-shell"
     >
 
-      <div class="content story-layout">
+      <div
+        class="content story-layout"
+      >
 
-        <article class="story-card">
+        <article
+          class="story-card"
+        >
 
-          <div class="story-number">
+          <div
+            class="story-number"
+          >
             01
           </div>
 
@@ -842,15 +1068,17 @@ onBeforeUnmount(() => {
             class="story-link"
           >
             Read our full story
-            <span>→</span>
+            <span>
+              →
+            </span>
           </a>
 
         </article>
 
 
-        <!-- Plaque-frame image -->
-
-        <aside class="story-image-card">
+        <aside
+          class="story-image-card"
+        >
 
           <img
             src="/images/story.png"
@@ -869,9 +1097,12 @@ onBeforeUnmount(() => {
          GALLERY
          ===================================================== -->
 
-    <section class="gallery section-shell">
+    <section
+      class="gallery section-shell"
+    >
 
       <FlutedPanel side="left" />
+
       <FlutedPanel side="right" />
 
       <div class="content">
@@ -892,7 +1123,9 @@ onBeforeUnmount(() => {
 
         </div>
 
-        <div class="section-lead gallery-intro">
+        <div
+          class="section-lead gallery-intro"
+        >
 
           <p>
             A glimpse of Masjid E Farooq,
@@ -912,7 +1145,9 @@ onBeforeUnmount(() => {
               loading="lazy"
             />
 
-            <span class="gallery-index">
+            <span
+              class="gallery-index"
+            >
               01
             </span>
 
@@ -932,7 +1167,9 @@ onBeforeUnmount(() => {
               loading="lazy"
             />
 
-            <span class="gallery-index">
+            <span
+              class="gallery-index"
+            >
               02
             </span>
 
@@ -952,7 +1189,9 @@ onBeforeUnmount(() => {
               loading="lazy"
             />
 
-            <span class="gallery-index">
+            <span
+              class="gallery-index"
+            >
               03
             </span>
 
@@ -972,7 +1211,9 @@ onBeforeUnmount(() => {
               loading="lazy"
             />
 
-            <span class="gallery-index">
+            <span
+              class="gallery-index"
+            >
               04
             </span>
 
@@ -992,7 +1233,9 @@ onBeforeUnmount(() => {
               loading="lazy"
             />
 
-            <span class="gallery-index">
+            <span
+              class="gallery-index"
+            >
               05
             </span>
 
@@ -1009,7 +1252,9 @@ onBeforeUnmount(() => {
     </section>
 
   </main>
+
 </template>
+
 
 <style scoped>
 
@@ -1029,13 +1274,20 @@ onBeforeUnmount(() => {
 .hero {
   position: sticky;
   top: 0;
+
   height: 100svh;
   min-height: 720px;
+
   display: grid;
   place-items: center;
+
   overflow: hidden;
-  background: var(--surface);
+
+  background:
+    var(--surface);
+
   isolation: isolate;
+
   z-index: 0;
 }
 
@@ -1046,13 +1298,20 @@ onBeforeUnmount(() => {
 
 .hero-video {
   position: absolute;
+
   top: -3%;
   left: -3%;
+
   width: 106%;
   height: 106%;
+
   object-fit: cover;
+  object-position: center;
+
   z-index: 0;
+
   will-change: transform;
+
   transform:
     translate3d(0, 0, 0)
     scale(1.045);
@@ -1066,6 +1325,7 @@ onBeforeUnmount(() => {
 .hero-overlay {
   position: absolute;
   inset: 0;
+
   z-index: 1;
 
   background:
@@ -1088,6 +1348,7 @@ onBeforeUnmount(() => {
 .hero-vignette {
   position: absolute;
   inset: 0;
+
   z-index: 1;
 
   background:
@@ -1107,11 +1368,13 @@ onBeforeUnmount(() => {
 
 .hero-content {
   position: relative;
+
   z-index: 4;
 
   width: 100%;
 
   display: flex;
+
   justify-content: center;
   align-items: center;
 
@@ -1135,8 +1398,11 @@ onBeforeUnmount(() => {
     38px 54px 34px;
 
   display: flex;
+
   flex-direction: column;
+
   align-items: center;
+
   justify-content: center;
 
   text-align: center;
@@ -1157,7 +1423,9 @@ onBeforeUnmount(() => {
 
 .hero-brand-tile {
   position: absolute;
+
   inset: 0;
+
   z-index: -1;
 
   border-radius: 20px;
@@ -1169,12 +1437,16 @@ onBeforeUnmount(() => {
     1px solid
     rgba(210, 164, 79, 0.28);
 
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter:
+    blur(10px);
+
+  -webkit-backdrop-filter:
+    blur(10px);
 
   box-shadow:
     inset 0 1px 0
       rgba(255, 255, 255, 0.06),
+
     0 25px 80px
       rgba(0, 0, 0, 0.22);
 
@@ -1193,12 +1465,14 @@ onBeforeUnmount(() => {
 
 .hero-basmala {
   position: relative;
+
   z-index: 2;
 
   margin:
     0 0 18px;
 
-  color: var(--gold);
+  color:
+    var(--gold);
 
   font-size: 20px;
 
@@ -1224,6 +1498,7 @@ onBeforeUnmount(() => {
   display: block;
 
   position: relative;
+
   z-index: 2;
 
   width:
@@ -1233,7 +1508,8 @@ onBeforeUnmount(() => {
 
   object-fit: contain;
 
-  transform-origin: center center;
+  transform-origin:
+    center center;
 
   animation:
     hero-logo-in
@@ -1256,6 +1532,7 @@ onBeforeUnmount(() => {
 
 .hero-sub {
   position: relative;
+
   z-index: 2;
 
   margin-top: 14px;
@@ -1286,12 +1563,15 @@ onBeforeUnmount(() => {
 
 .hero-bottom {
   position: absolute;
+
   z-index: 4;
 
   bottom: 70px;
+
   left: 50%;
 
-  transform: translateX(-50%);
+  transform:
+    translateX(-50%);
 
   white-space: nowrap;
 
@@ -1312,11 +1592,13 @@ onBeforeUnmount(() => {
 
 .scroll-cue {
   position: absolute;
+
   z-index: 4;
 
   bottom: 25px;
 
   width: 1px;
+
   height: 34px;
 
   background:
@@ -1339,44 +1621,62 @@ onBeforeUnmount(() => {
    ========================================================= */
 
 @keyframes hero-card-in {
+
   from {
     opacity: 0;
-    transform: translateY(28px);
+
+    transform:
+      translateY(28px);
   }
 
   to {
     opacity: 1;
-    transform: translateY(0);
+
+    transform:
+      translateY(0);
   }
+
 }
 
 
 @keyframes hero-basmala-sequence {
+
   0% {
     opacity: 0;
-    transform: translateY(8px);
+
+    transform:
+      translateY(8px);
   }
 
   20% {
     opacity: 1;
-    transform: translateY(0);
+
+    transform:
+      translateY(0);
   }
 
   75% {
     opacity: 1;
-    transform: translateY(0);
+
+    transform:
+      translateY(0);
   }
 
   100% {
     opacity: 0;
-    transform: translateY(-4px);
+
+    transform:
+      translateY(-4px);
   }
+
 }
 
 
 @keyframes hero-logo-in {
+
   from {
     opacity: 0;
+
     transform:
       scale(0.92)
       translateY(12px);
@@ -1384,14 +1684,17 @@ onBeforeUnmount(() => {
 
   to {
     opacity: 1;
+
     transform:
       scale(1)
       translateY(0);
   }
+
 }
 
 
 @keyframes hero-tile-out {
+
   0% {
     opacity: 1;
 
@@ -1401,12 +1704,16 @@ onBeforeUnmount(() => {
     border-color:
       rgba(210, 164, 79, 0.28);
 
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter:
+      blur(10px);
+
+    -webkit-backdrop-filter:
+      blur(10px);
 
     box-shadow:
       inset 0 1px 0
         rgba(255, 255, 255, 0.06),
+
       0 25px 80px
         rgba(0, 0, 0, 0.22);
   }
@@ -1414,19 +1721,27 @@ onBeforeUnmount(() => {
   100% {
     opacity: 0;
 
-    background: transparent;
+    background:
+      transparent;
 
-    border-color: transparent;
+    border-color:
+      transparent;
 
-    backdrop-filter: blur(0);
-    -webkit-backdrop-filter: blur(0);
+    backdrop-filter:
+      blur(0);
 
-    box-shadow: none;
+    -webkit-backdrop-filter:
+      blur(0);
+
+    box-shadow:
+      none;
   }
+
 }
 
 
 @keyframes hero-logo-watermark {
+
   0% {
     width:
       min(390px, 72%);
@@ -1448,10 +1763,12 @@ onBeforeUnmount(() => {
       translateY(90px)
       scale(0.72);
   }
+
 }
 
 
 @keyframes hero-support-fade {
+
   0% {
     opacity: 0.85;
   }
@@ -1459,10 +1776,12 @@ onBeforeUnmount(() => {
   100% {
     opacity: 0;
   }
+
 }
 
 
 @keyframes pulse {
+
   0%,
   100% {
     opacity: 0.2;
@@ -1471,6 +1790,7 @@ onBeforeUnmount(() => {
   50% {
     opacity: 0.8;
   }
+
 }
 
 
@@ -1480,6 +1800,7 @@ onBeforeUnmount(() => {
 
 .prayers-cover {
   position: relative;
+
   z-index: 2;
 
   border-radius:
@@ -1502,6 +1823,7 @@ onBeforeUnmount(() => {
   margin-inline: auto;
 
   position: relative;
+
   z-index: 2;
 }
 
@@ -1526,7 +1848,8 @@ onBeforeUnmount(() => {
 
   gap: 10px;
 
-  color: var(--text-muted);
+  color:
+    var(--text-muted);
 
   font-size: 11px;
 }
@@ -1537,15 +1860,18 @@ onBeforeUnmount(() => {
   padding:
     6px 9px;
 
-  border-radius: 999px;
+  border-radius:
+    999px;
 
   border:
     1px solid
     rgba(184, 131, 42, 0.28);
 
-  background: var(--gold-dim);
+  background:
+    var(--gold-dim);
 
-  color: #D2A44F;
+  color:
+    #D2A44F;
 
   font-size: 9px;
 
@@ -1561,7 +1887,8 @@ onBeforeUnmount(() => {
 
 
 .section-lead p {
-  color: var(--text-muted);
+  color:
+    var(--text-muted);
 
   font-size: 14px;
 
@@ -1602,13 +1929,15 @@ onBeforeUnmount(() => {
   min-height: 260px;
 
   display: flex;
+
   flex-direction: column;
 
   padding: 26px;
 
   overflow: hidden;
 
-  background: var(--surface);
+  background:
+    var(--surface);
 
   border:
     1px solid
@@ -1617,7 +1946,8 @@ onBeforeUnmount(() => {
   border-radius:
     var(--radius-lg);
 
-  color: var(--text-light);
+  color:
+    var(--text-light);
 
   box-shadow:
     0 8px 30px
@@ -1626,8 +1956,11 @@ onBeforeUnmount(() => {
   transition:
     transform 0.45s
       cubic-bezier(.22, 1, .36, 1),
+
     border-color 0.35s ease,
+
     box-shadow 0.35s ease,
+
     background 0.35s ease;
 }
 
@@ -1658,7 +1991,8 @@ onBeforeUnmount(() => {
 
 
 .prayer p {
-  color: var(--text-light);
+  color:
+    var(--text-light);
 
   font-family:
     "Inter",
@@ -1685,7 +2019,8 @@ onBeforeUnmount(() => {
 
   flex-direction: column;
 
-  color: #ffffff;
+  color:
+    #ffffff;
 
   font-family:
     "Inter",
@@ -1740,8 +2075,10 @@ onBeforeUnmount(() => {
   box-shadow:
     0 16px 45px
       rgba(184, 131, 42, 0.18),
+
     0 0 0 1px
       rgba(210, 164, 79, 0.12),
+
     inset 0 1px 0
       rgba(255, 255, 255, 0.08);
 }
@@ -1754,7 +2091,8 @@ onBeforeUnmount(() => {
 
 
 .prayer.active .prayer-accent {
-  background: var(--gold);
+  background:
+    var(--gold);
 }
 
 
@@ -1772,6 +2110,7 @@ onBeforeUnmount(() => {
   position: absolute;
 
   top: 16px;
+
   left: 50%;
 
   transform:
@@ -1780,7 +2119,8 @@ onBeforeUnmount(() => {
   padding:
     5px 10px 5px 8px;
 
-  border-radius: 999px;
+  border-radius:
+    999px;
 
   background:
     rgba(245, 239, 228, 0.96);
@@ -1790,6 +2130,7 @@ onBeforeUnmount(() => {
   box-shadow:
     0 2px 10px
       rgba(0, 0, 0, 0.22),
+
     0 0 0 1px
       rgba(210, 164, 79, 0.18);
 
@@ -1816,13 +2157,16 @@ onBeforeUnmount(() => {
   width: 6px;
   height: 6px;
 
-  border-radius: 50%;
+  border-radius:
+    50%;
 
-  background: var(--gold);
+  background:
+    var(--gold);
 
   box-shadow:
     0 0 0 3px
       rgba(184, 131, 42, 0.22),
+
     0 0 8px 2px
       rgba(184, 131, 42, 0.45);
 
@@ -1837,11 +2181,13 @@ onBeforeUnmount(() => {
 
 
 @keyframes live-pulse {
+
   0%,
   100% {
     box-shadow:
       0 0 0 3px
         rgba(184, 131, 42, 0.22),
+
       0 0 8px 2px
         rgba(184, 131, 42, 0.45);
   }
@@ -1850,9 +2196,11 @@ onBeforeUnmount(() => {
     box-shadow:
       0 0 0 5px
         rgba(184, 131, 42, 0.14),
+
       0 0 14px 4px
         rgba(184, 131, 42, 0.55);
   }
+
 }
 
 
@@ -1864,12 +2212,15 @@ onBeforeUnmount(() => {
   position: absolute;
 
   left: 0;
+
   bottom: 0;
 
   width: 0;
+
   height: 3px;
 
-  background: var(--gold);
+  background:
+    var(--gold);
 
   transition:
     width 0.45s ease;
@@ -1898,7 +2249,8 @@ onBeforeUnmount(() => {
 
   padding: 18px 24px;
 
-  background: var(--surface);
+  background:
+    var(--surface);
 
   border:
     1px solid
@@ -1907,7 +2259,8 @@ onBeforeUnmount(() => {
   border-radius:
     var(--radius-md);
 
-  color: var(--text-light);
+  color:
+    var(--text-light);
 
   overflow: hidden;
 }
@@ -1927,7 +2280,8 @@ onBeforeUnmount(() => {
 .jummah > div span {
   display: block;
 
-  color: #D2A44F;
+  color:
+    #D2A44F;
 
   font-family:
     "Inter",
@@ -1948,7 +2302,8 @@ onBeforeUnmount(() => {
 .jummah > div small {
   display: block;
 
-  color: var(--text-faint);
+  color:
+    var(--text-faint);
 
   font-family:
     "Inter",
@@ -1967,7 +2322,8 @@ onBeforeUnmount(() => {
 
   margin-left: auto;
 
-  color: var(--text-light);
+  color:
+    var(--text-light);
 
   font-family:
     "Inter",
@@ -1988,7 +2344,8 @@ onBeforeUnmount(() => {
 .jummah i {
   margin-inline: 5px;
 
-  color: var(--gold);
+  color:
+    var(--gold);
 
   font-style: normal;
 }
@@ -1997,7 +2354,8 @@ onBeforeUnmount(() => {
 .jummah-arrow {
   flex-shrink: 0;
 
-  color: var(--gold);
+  color:
+    var(--gold);
 
   font-family:
     "Inter",
@@ -2021,7 +2379,8 @@ onBeforeUnmount(() => {
 .announcements {
   padding: 110px 0;
 
-  background: var(--bg);
+  background:
+    var(--bg);
 }
 
 
@@ -2038,7 +2397,8 @@ onBeforeUnmount(() => {
 .announcement {
   overflow: hidden;
 
-  background: var(--surface);
+  background:
+    var(--surface);
 
   border:
     1px solid
@@ -2054,24 +2414,35 @@ onBeforeUnmount(() => {
   transition:
     transform 0.5s
       cubic-bezier(.22, 1, .36, 1),
+
     box-shadow 0.5s ease;
 }
 
 
-.announcement.is-clickable,
-.notice.is-clickable {
+.announcement.is-clickable {
   cursor: pointer;
 }
 
 
+/* =========================================================
+   ANNOUNCEMENT IMAGE
+   ========================================================= */
+
 .image-box {
   position: relative;
 
-  height: 270px;
+  /*
+   * Instead of a fixed height, this gives every
+   * image/placeholder a clean editorial proportion.
+   */
+  aspect-ratio: 16 / 10;
+
+  min-height: 0;
 
   overflow: hidden;
 
-  background: var(--surface);
+  background:
+    var(--surface);
 }
 
 
@@ -2090,6 +2461,8 @@ onBeforeUnmount(() => {
     );
 
   pointer-events: none;
+
+  z-index: 1;
 }
 
 
@@ -2103,16 +2476,18 @@ onBeforeUnmount(() => {
 
   object-fit: contain;
 
-  object-position: center;
+  object-position:
+    center;
 
   display: block;
 
-  background: #15130f;
+  background:
+    #15130f;
 }
 
 
 /* =========================================================
-   UPDATED EMPTY ANNOUNCEMENT MEDIA
+   ANNOUNCEMENT PLACEHOLDER
    ========================================================= */
 
 .announcement-placeholder {
@@ -2136,6 +2511,7 @@ onBeforeUnmount(() => {
       rgba(184, 131, 42, 0.14),
       transparent 32%
     ),
+
     linear-gradient(
       135deg,
       #211d17 0%,
@@ -2148,12 +2524,6 @@ onBeforeUnmount(() => {
 }
 
 
-/*
-  Subtle geometric pattern.
-  Keeps the empty card visually rich
-  without making it look like a fake photograph.
-*/
-
 .announcement-placeholder::before {
   content: "";
 
@@ -2162,6 +2532,7 @@ onBeforeUnmount(() => {
   inset: 0;
 
   background-image:
+
     linear-gradient(
       45deg,
       transparent 46%,
@@ -2169,6 +2540,7 @@ onBeforeUnmount(() => {
       rgba(210, 164, 79, 0.055) 53%,
       transparent 54%
     ),
+
     linear-gradient(
       -45deg,
       transparent 46%,
@@ -2180,13 +2552,10 @@ onBeforeUnmount(() => {
   background-size:
     42px 42px;
 
-  opacity: 0.55;
+  opacity:
+    0.55;
 }
 
-
-/*
-  Soft inner frame / glow.
-*/
 
 .announcement-placeholder::after {
   content: "";
@@ -2199,17 +2568,14 @@ onBeforeUnmount(() => {
     1px solid
     rgba(210, 164, 79, 0.12);
 
-  border-radius: 50%;
+  border-radius:
+    50%;
 
   box-shadow:
     0 0 80px
       rgba(184, 131, 42, 0.08);
 }
 
-
-/*
-  Small central ornament.
-*/
 
 .placeholder-mark {
   position: relative;
@@ -2227,7 +2593,8 @@ onBeforeUnmount(() => {
     1px solid
     rgba(210, 164, 79, 0.3);
 
-  border-radius: 50%;
+  border-radius:
+    50%;
 
   color:
     rgba(210, 164, 79, 0.72);
@@ -2237,10 +2604,6 @@ onBeforeUnmount(() => {
   line-height: 1;
 }
 
-
-/*
-  Small editorial label.
-*/
 
 .placeholder-label {
   position: relative;
@@ -2269,7 +2632,7 @@ onBeforeUnmount(() => {
 .announcement-tag {
   position: absolute;
 
-  z-index: 2;
+  z-index: 3;
 
   top: 18px;
   left: 18px;
@@ -2277,7 +2640,8 @@ onBeforeUnmount(() => {
   padding:
     7px 10px;
 
-  border-radius: 999px;
+  border-radius:
+    999px;
 
   border:
     1px solid
@@ -2286,7 +2650,8 @@ onBeforeUnmount(() => {
   background:
     rgba(20, 18, 14, 0.76);
 
-  color: #D9AE5B;
+  color:
+    #D9AE5B;
 
   font-size: 9px;
 
@@ -2301,9 +2666,10 @@ onBeforeUnmount(() => {
 .announcement-number {
   position: absolute;
 
-  z-index: 2;
+  z-index: 3;
 
   right: 18px;
+
   bottom: 16px;
 
   color:
@@ -2316,11 +2682,15 @@ onBeforeUnmount(() => {
 }
 
 
+/* =========================================================
+   ANNOUNCEMENT COPY
+   ========================================================= */
+
 .announcement-copy {
   position: relative;
 
   padding:
-    26px 26px 32px;
+    26px 26px 30px;
 }
 
 
@@ -2329,7 +2699,8 @@ onBeforeUnmount(() => {
 
   margin-bottom: 10px;
 
-  color: #D2A44F;
+  color:
+    #D2A44F;
 
   font-size: 10px;
 
@@ -2340,7 +2711,8 @@ onBeforeUnmount(() => {
 
 
 .announcement h3 {
-  color: #ffffff;
+  color:
+    #ffffff;
 
   font-size: 27px;
 
@@ -2360,17 +2732,41 @@ onBeforeUnmount(() => {
 }
 
 
+/*
+ * CTA now sits immediately after the description.
+ */
+
 .card-arrow {
-  display: inline-block;
+  display: inline-flex;
 
-  margin-top: 18px;
+  align-items: center;
 
-  color: #D2A44F;
+  gap: 9px;
 
-  font-size: 18px;
+  margin-top: 14px;
+
+  color:
+    #D2A44F;
+
+  font-family:
+    "Inter",
+    sans-serif;
+
+  font-size: 10px;
+
+  font-weight: 500;
+
+  letter-spacing: 0.1em;
+
+  text-transform: uppercase;
 
   transition:
     transform 0.3s ease;
+}
+
+
+.card-arrow::first-letter {
+  font-size: 18px;
 }
 
 
@@ -2381,7 +2777,8 @@ onBeforeUnmount(() => {
 .notices {
   padding: 100px 0;
 
-  background: var(--bg-alt);
+  background:
+    var(--bg-alt);
 }
 
 
@@ -2402,7 +2799,8 @@ onBeforeUnmount(() => {
 
   overflow: hidden;
 
-  background: var(--surface);
+  background:
+    var(--surface);
 
   border:
     1px solid
@@ -2413,7 +2811,13 @@ onBeforeUnmount(() => {
 
   transition:
     transform 0.4s ease,
+
     box-shadow 0.4s ease;
+}
+
+
+.notice.is-clickable {
+  cursor: pointer;
 }
 
 
@@ -2427,7 +2831,8 @@ onBeforeUnmount(() => {
 
   overflow: hidden;
 
-  background: var(--surface);
+  background:
+    var(--surface);
 }
 
 
@@ -2441,7 +2846,8 @@ onBeforeUnmount(() => {
 
   object-fit: cover;
 
-  object-position: center;
+  object-position:
+    center;
 
   display: block;
 }
@@ -2481,7 +2887,8 @@ onBeforeUnmount(() => {
 
 
 .notice-label {
-  color: #D2A44F;
+  color:
+    #D2A44F;
 
   font-size: 9px;
 
@@ -2496,7 +2903,8 @@ onBeforeUnmount(() => {
 .notice h3 {
   margin-top: 10px;
 
-  color: #ffffff;
+  color:
+    #ffffff;
 
   font:
     500 18px
@@ -2555,7 +2963,8 @@ onBeforeUnmount(() => {
 .story {
   padding: 110px 0;
 
-  background: var(--surface);
+  background:
+    var(--surface);
 }
 
 
@@ -2591,6 +3000,7 @@ onBeforeUnmount(() => {
       rgba(184, 131, 42, 0.13),
       transparent 38%
     ),
+
     var(--surface-soft);
 
   border:
@@ -2606,6 +3016,7 @@ onBeforeUnmount(() => {
   position: absolute;
 
   top: 30px;
+
   right: 34px;
 
   color:
@@ -2640,7 +3051,8 @@ onBeforeUnmount(() => {
 
   gap: 4px;
 
-  color: var(--gold);
+  color:
+    var(--gold);
 
   font-size: 9px;
 
@@ -2661,7 +3073,8 @@ onBeforeUnmount(() => {
 
   margin-top: 26px;
 
-  color: var(--gold);
+  color:
+    var(--gold);
 
   font-size: 10px;
 
@@ -2680,7 +3093,7 @@ onBeforeUnmount(() => {
 
 
 /* =========================================================
-   STORY IMAGE — PLAQUE FRAME
+   STORY IMAGE
    ========================================================= */
 
 .story-image-card {
@@ -2688,7 +3101,8 @@ onBeforeUnmount(() => {
 
   width: 100%;
 
-  background: var(--surface);
+  background:
+    var(--surface);
 
   border:
     1px solid
@@ -2704,8 +3118,10 @@ onBeforeUnmount(() => {
   box-shadow:
     inset 0 0 0 2px
       var(--surface),
+
     inset 0 0 0 3px
       rgba(184, 131, 42, 0.72),
+
     0 14px 50px
       rgba(40, 32, 22, 0.14);
 
@@ -2760,7 +3176,8 @@ onBeforeUnmount(() => {
 .gallery {
   padding: 100px 0;
 
-  background: var(--bg);
+  background:
+    var(--bg);
 }
 
 
@@ -2788,7 +3205,8 @@ onBeforeUnmount(() => {
 
   place-items: center;
 
-  background: var(--surface);
+  background:
+    var(--surface);
 
   border-radius:
     var(--radius-lg);
@@ -2800,7 +3218,8 @@ onBeforeUnmount(() => {
 
 
 .gallery-row article:first-child {
-  grid-row: span 2;
+  grid-row:
+    span 2;
 }
 
 
@@ -2814,7 +3233,8 @@ onBeforeUnmount(() => {
 
   object-fit: cover;
 
-  object-position: center;
+  object-position:
+    center;
 
   display: block;
 
@@ -2848,6 +3268,7 @@ onBeforeUnmount(() => {
   position: absolute;
 
   top: 16px;
+
   right: 16px;
 
   z-index: 2;
@@ -2865,9 +3286,11 @@ onBeforeUnmount(() => {
   z-index: 2;
 
   left: 18px;
+
   bottom: 18px;
 
-  color: var(--text-light);
+  color:
+    var(--text-light);
 
   font-size: 10px;
 
@@ -2884,7 +3307,8 @@ onBeforeUnmount(() => {
 @media (hover: hover) and (pointer: fine) {
 
   .prayer:hover {
-    transform: translateY(-6px);
+    transform:
+      translateY(-6px);
 
     box-shadow:
       0 20px 50px
@@ -2893,12 +3317,14 @@ onBeforeUnmount(() => {
 
 
   .prayer.active:hover {
-    transform: translateY(-6px);
+    transform:
+      translateY(-6px);
   }
 
 
   .announcement:hover {
-    transform: translateY(-10px);
+    transform:
+      translateY(-10px);
 
     box-shadow:
       0 28px 65px
@@ -2908,12 +3334,14 @@ onBeforeUnmount(() => {
 
   .announcement:hover .card-arrow,
   .notice:hover .card-arrow {
-    transform: translateX(6px);
+    transform:
+      translateX(6px);
   }
 
 
   .notice:hover {
-    transform: translateY(-6px);
+    transform:
+      translateY(-6px);
 
     box-shadow:
       0 18px 45px
@@ -2922,23 +3350,28 @@ onBeforeUnmount(() => {
 
 
   .gallery-row article:hover {
-    transform: scale(1.015);
+    transform:
+      scale(1.015);
   }
 
 
   .gallery-row article:hover .gallery-img {
-    transform: scale(1.04);
+    transform:
+      scale(1.04);
   }
 
 
   .jummah:hover .jummah-arrow {
-    transform: translateX(4px);
+    transform:
+      translateX(4px);
   }
 
 
   .story-link:hover span {
-    transform: translateX(6px);
+    transform:
+      translateX(6px);
   }
+
 }
 
 
@@ -2976,7 +3409,8 @@ onBeforeUnmount(() => {
 
 
   .announcement:last-child {
-    grid-column: 1 / -1;
+    grid-column:
+      1 / -1;
   }
 
 
@@ -3003,11 +3437,12 @@ onBeforeUnmount(() => {
   .gallery-row article:first-child {
     grid-row: auto;
   }
+
 }
 
 
 /* =========================================================
-   TABLET 1100px–768px STORY FIX
+   TABLET STORY FIX
    ========================================================= */
 
 @media (max-width: 1100px) and (min-width: 768px) {
@@ -3020,6 +3455,7 @@ onBeforeUnmount(() => {
 
     min-height: auto;
   }
+
 }
 
 
@@ -3035,96 +3471,101 @@ onBeforeUnmount(() => {
   }
 
 
-  .hero {
-    min-height: 680px;
-  }
+  /* =======================================================
+     MOBILE HERO
+     ======================================================= */
+@media (max-width: 767px) {
 
+  .hero {
+    min-height: 100svh;
+    height: 100svh;
+
+    background: #11100d;
+  }
 
   .hero-video {
-    top: -3%;
+  object-fit: cover;
+  object-position: 58% center;
+  transform: scale(1.03) !important;
+}
 
-    left: -4%;
+  /*
+   * Soft atmospheric layer behind the video.
+   * This removes the ugly black-bar feeling
+   * when the source video has a different ratio.
+   */
+  .hero::before {
+    content: "";
 
-    width: 108%;
+    position: absolute;
+    inset: -8%;
 
-    height: 108%;
+    z-index: -1;
+
+    background:
+      inherit;
+
+    filter:
+      blur(24px);
+
+    transform:
+      scale(1.08);
+
+    opacity:
+      0.8;
   }
 
+  .hero-overlay {
+    background:
+      linear-gradient(
+        180deg,
+        rgba(10, 9, 7, 0.42) 0%,
+        rgba(10, 9, 7, 0.08) 38%,
+        rgba(10, 9, 7, 0.18) 62%,
+        rgba(10, 9, 7, 0.78) 100%
+      );
+  }
+
+  .hero-vignette {
+    background:
+      radial-gradient(
+        ellipse at center,
+        transparent 30%,
+        rgba(0, 0, 0, 0.38) 100%
+      );
+  }
+
+  .hero-content {
+    width: 100%;
+  }
 
   .hero-brand-card {
     width:
       calc(100% - 32px);
 
-    min-height: 230px;
+    min-height: 220px;
 
     padding:
-      30px 24px 26px;
+      28px 22px 24px;
   }
-
-
-  .hero-brand-tile {
-    border-radius: 18px;
-  }
-
-
-  .hero-basmala {
-    margin-bottom: 14px;
-
-    font-size: 17px;
-  }
-
 
   .hero-logo {
-    width: 78%;
+    width: 76%;
   }
-
-
-  .hero-sub {
-    margin-top: 12px;
-
-    font-size: 8px;
-
-    letter-spacing: 0.14em;
-  }
-
-
-  @keyframes hero-logo-watermark {
-
-    0% {
-      width: 78%;
-
-      opacity: 1;
-
-      transform:
-        translateY(0)
-        scale(1);
-    }
-
-    100% {
-      width: 48%;
-
-      opacity: 0.25;
-
-      transform:
-        translateY(70px)
-        scale(0.72);
-    }
-  }
-
 
   .hero-bottom {
     bottom: 62px;
-
-    font-size: 8px;
   }
-
 
   .scroll-cue {
     bottom: 24px;
-
-    height: 28px;
   }
+}
 
+
+  /* =======================================================
+     SECTION SPACING
+     ======================================================= */
 
   .prayers-cover {
     border-radius:
@@ -3135,37 +3576,52 @@ onBeforeUnmount(() => {
   .prayers,
   .notices,
   .gallery {
-    padding: 76px 0;
+    padding:
+      76px 0;
   }
 
 
   .announcements,
   .story {
-    padding: 82px 0;
+    padding:
+      82px 0;
   }
 
 
   .header-row {
-    align-items: flex-start;
+    align-items:
+      flex-start;
 
-    margin-bottom: 26px;
+    margin-bottom:
+      26px;
   }
 
 
   .date > span {
-    display: none;
+    display:
+      none;
   }
 
 
+  /* =======================================================
+     PRAYER MOBILE CAROUSEL
+     ======================================================= */
+
   .prayer-grid {
-    display: flex;
+    display:
+      flex;
 
-    overflow-x: auto;
-    overflow-y: hidden;
+    overflow-x:
+      auto;
 
-    gap: 14px;
+    overflow-y:
+      hidden;
 
-    margin-inline: -16px;
+    gap:
+      14px;
+
+    margin-inline:
+      -16px;
 
     padding:
       4px 16px 18px;
@@ -3173,7 +3629,8 @@ onBeforeUnmount(() => {
     scroll-snap-type:
       x proximity;
 
-    scroll-padding-inline: 16px;
+    scroll-padding-inline:
+      16px;
 
     -webkit-overflow-scrolling:
       touch;
@@ -3181,12 +3638,14 @@ onBeforeUnmount(() => {
     overscroll-behavior-x:
       contain;
 
-    scrollbar-width: none;
+    scrollbar-width:
+      none;
   }
 
 
   .prayer-grid::-webkit-scrollbar {
-    display: none;
+    display:
+      none;
   }
 
 
@@ -3194,13 +3653,17 @@ onBeforeUnmount(() => {
     flex:
       0 0 72vw;
 
-    min-height: 220px;
+    min-height:
+      220px;
 
-    padding: 22px;
+    padding:
+      22px;
 
-    scroll-snap-align: start;
+    scroll-snap-align:
+      start;
 
-    transform: none;
+    transform:
+      none;
   }
 
 
@@ -3211,14 +3674,17 @@ onBeforeUnmount(() => {
 
 
   .prayer.active {
-    transform: none;
+    transform:
+      none;
   }
 
 
   .prayer-now {
-    top: 16px;
+    top:
+      16px;
 
-    font-size: 8px;
+    font-size:
+      8px;
 
     padding:
       5px 10px 5px 7px;
@@ -3226,51 +3692,80 @@ onBeforeUnmount(() => {
 
 
   .prayer-now-dot {
-    width: 5px;
-    height: 5px;
+    width:
+      5px;
+
+    height:
+      5px;
   }
 
 
+  /* =======================================================
+     JUMMAH
+     ======================================================= */
+
   .jummah {
-    min-height: 0;
+    min-height:
+      0;
 
-    align-items: flex-start;
+    align-items:
+      flex-start;
 
-    flex-direction: column;
+    flex-direction:
+      column;
 
-    gap: 12px;
+    gap:
+      12px;
 
-    padding: 20px;
+    padding:
+      20px;
   }
 
 
   .jummah > div {
-    width: 100%;
+    width:
+      100%;
   }
 
 
   .jummah strong {
-    margin-left: 0;
+    margin-left:
+      0;
 
-    font-size: 13px;
+    font-size:
+      13px;
 
-    white-space: normal;
+    white-space:
+      normal;
   }
 
 
   .jummah-arrow {
-    display: none;
+    display:
+      none;
   }
 
 
+  /* =======================================================
+     ANNOUNCEMENT MOBILE CAROUSEL
+     ======================================================= */
+
   .announcement-grid {
-    display: flex;
 
-    overflow-x: auto;
+    display:
+      flex;
 
-    gap: 16px;
+    overflow-x:
+      auto;
 
-    margin-inline: -16px;
+    overflow-y:
+      hidden;
+
+    gap:
+      16px;
+
+    margin-inline:
+      -16px;
 
     padding:
       0 16px 14px;
@@ -3278,7 +3773,8 @@ onBeforeUnmount(() => {
     scroll-snap-type:
       x proximity;
 
-    scroll-padding-inline: 16px;
+    scroll-padding-inline:
+      16px;
 
     -webkit-overflow-scrolling:
       touch;
@@ -3286,46 +3782,185 @@ onBeforeUnmount(() => {
     overscroll-behavior-x:
       contain;
 
-    scrollbar-width: none;
+    scrollbar-width:
+      none;
+
+    /*
+     * IMPORTANT:
+     * Do NOT stretch cards to the
+     * same height.
+     */
+    align-items:
+      flex-start;
   }
 
 
   .announcement-grid::-webkit-scrollbar {
-    display: none;
+    display:
+      none;
   }
 
 
   .announcement {
+
+    /*
+     * Natural height based on
+     * image + actual content.
+     */
     flex:
       0 0 82vw;
 
-    scroll-snap-align: start;
+    height:
+      auto;
+
+    min-height:
+      0;
+
+    align-self:
+      flex-start;
+
+    scroll-snap-align:
+      start;
   }
 
 
+  /*
+   * Consistent image size while
+   * allowing the card below it
+   * to naturally shrink.
+   */
   .image-box {
-    height: 245px;
+
+    height:
+      auto;
+
+    min-height:
+      0;
+
+    aspect-ratio:
+      4 / 3;
   }
 
 
   .announcement-copy {
-    padding: 24px;
+
+    padding:
+      20px 18px 22px;
+
+    height:
+      auto;
+
+    min-height:
+      0;
+  }
+
+
+  .announcement-copy time {
+    margin-bottom:
+      9px;
+
+    font-size:
+      9px;
   }
 
 
   .announcement h3 {
-    font-size: 25px;
+
+    font-size:
+      24px;
+
+    line-height:
+      1.06;
   }
 
 
+  .announcement-copy p {
+
+    margin-top:
+      12px;
+
+    font-size:
+      11.5px;
+
+    line-height:
+      1.7;
+  }
+
+
+  /*
+   * The CTA follows the description
+   * immediately instead of being
+   * pushed to the bottom.
+   */
+  .announcement-copy .card-arrow {
+
+    margin-top:
+      13px;
+
+    font-size:
+      9px;
+
+    gap:
+      8px;
+  }
+
+
+  .announcement-tag {
+
+    top:
+      14px;
+
+    left:
+      14px;
+
+    padding:
+      6px 9px;
+
+    font-size:
+      8px;
+  }
+
+
+  .announcement-number {
+
+    right:
+      14px;
+
+    bottom:
+      12px;
+
+    font-size:
+      17px;
+  }
+
+
+  /*
+   * Empty media gets exactly the
+   * same image footprint as real media.
+   */
+  .announcement-placeholder {
+    min-height:
+      0;
+  }
+
+
+  /* =======================================================
+     NOTICE MOBILE CAROUSEL
+     ======================================================= */
+
   .notice-grid {
-    display: flex;
 
-    overflow-x: auto;
+    display:
+      flex;
 
-    gap: 14px;
+    overflow-x:
+      auto;
 
-    margin-inline: -16px;
+    gap:
+      14px;
+
+    margin-inline:
+      -16px;
 
     padding:
       0 16px 12px;
@@ -3333,7 +3968,8 @@ onBeforeUnmount(() => {
     scroll-snap-type:
       x proximity;
 
-    scroll-padding-inline: 16px;
+    scroll-padding-inline:
+      16px;
 
     -webkit-overflow-scrolling:
       touch;
@@ -3341,43 +3977,57 @@ onBeforeUnmount(() => {
     overscroll-behavior-x:
       contain;
 
-    scrollbar-width: none;
+    scrollbar-width:
+      none;
   }
 
 
   .notice-grid::-webkit-scrollbar {
-    display: none;
+    display:
+      none;
   }
 
 
   .notice {
+
     flex:
       0 0 84vw;
 
-    min-height: 190px;
+    min-height:
+      190px;
 
-    scroll-snap-align: start;
+    scroll-snap-align:
+      start;
   }
 
 
   .notice-image {
-    width: 110px;
 
-    flex-basis: 110px;
+    width:
+      110px;
+
+    flex-basis:
+      110px;
   }
 
 
   .notice-copy {
-    padding: 22px;
+
+    padding:
+      22px;
   }
 
 
-  /* Story — stack on mobile */
+  /* =======================================================
+     STORY
+     ======================================================= */
 
   .story-layout {
-    display: block;
+    display:
+      block;
 
-    min-height: auto;
+    min-height:
+      auto;
   }
 
 
@@ -3391,23 +4041,28 @@ onBeforeUnmount(() => {
 
 
   .story-card > p {
+
     margin:
       22px 0;
 
-    font-size: 14px;
+    font-size:
+      14px;
 
-    line-height: 1.85;
+    line-height:
+      1.85;
   }
 
 
-  /* Plaque frame stacked below card on mobile */
-
   .story-image-card {
-    min-height: 320px;
 
-    margin-top: 14px;
+    min-height:
+      320px;
 
-    padding: 11px;
+    margin-top:
+      14px;
+
+    padding:
+      11px;
 
     border-radius:
       var(--radius-lg);
@@ -3415,7 +4070,9 @@ onBeforeUnmount(() => {
 
 
   .story-image-card::before {
-    inset: 6px;
+
+    inset:
+      6px;
 
     border-radius:
       calc(var(--radius-lg) - 5px);
@@ -3423,19 +4080,29 @@ onBeforeUnmount(() => {
 
 
   .story-image-card img {
+
     border-radius:
       calc(var(--radius-lg) - 5px);
   }
 
 
+  /* =======================================================
+     GALLERY MOBILE
+     ======================================================= */
+
   .gallery-row {
-    display: flex;
 
-    overflow-x: auto;
+    display:
+      flex;
 
-    gap: 14px;
+    overflow-x:
+      auto;
 
-    margin-inline: -16px;
+    gap:
+      14px;
+
+    margin-inline:
+      -16px;
 
     padding:
       0 16px 12px;
@@ -3443,7 +4110,8 @@ onBeforeUnmount(() => {
     scroll-snap-type:
       x proximity;
 
-    scroll-padding-inline: 16px;
+    scroll-padding-inline:
+      16px;
 
     -webkit-overflow-scrolling:
       touch;
@@ -3451,59 +4119,83 @@ onBeforeUnmount(() => {
     overscroll-behavior-x:
       contain;
 
-    scrollbar-width: none;
+    scrollbar-width:
+      none;
   }
 
 
   .gallery-row::-webkit-scrollbar {
-    display: none;
+    display:
+      none;
   }
 
 
   .gallery-row article,
   .gallery-row article:first-child {
+
     flex:
       0 0 82vw;
 
-    height: 300px;
+    height:
+      300px;
 
-    scroll-snap-align: start;
+    scroll-snap-align:
+      start;
   }
 
 
+  /* =======================================================
+     MOBILE CAROUSEL HINT
+     ======================================================= */
+
   .carousel-hint {
-    display: flex;
 
-    align-items: center;
+    display:
+      flex;
 
-    gap: 10px;
+    align-items:
+      center;
 
-    margin-top: 14px;
+    gap:
+      10px;
 
-    color: var(--text-muted);
+    margin-top:
+      14px;
+
+    color:
+      var(--text-muted);
 
     font-family:
       "Inter",
       sans-serif;
 
-    font-size: 9px;
+    font-size:
+      9px;
 
-    font-weight: 500;
+    font-weight:
+      500;
 
-    letter-spacing: 0.12em;
+    letter-spacing:
+      0.12em;
 
-    text-transform: uppercase;
+    text-transform:
+      uppercase;
   }
 
 
   .carousel-hint-line {
-    position: relative;
 
-    width: 34px;
+    position:
+      relative;
 
-    height: 1px;
+    width:
+      34px;
 
-    overflow: hidden;
+    height:
+      1px;
+
+    overflow:
+      hidden;
 
     background:
       rgba(107, 94, 69, 0.25);
@@ -3511,16 +4203,24 @@ onBeforeUnmount(() => {
 
 
   .carousel-hint-line span {
-    position: absolute;
 
-    top: 0;
-    left: 0;
+    position:
+      absolute;
 
-    width: 14px;
+    top:
+      0;
 
-    height: 1px;
+    left:
+      0;
 
-    background: var(--gold);
+    width:
+      14px;
+
+    height:
+      1px;
+
+    background:
+      var(--gold);
 
     animation:
       carousel-slide
@@ -3531,9 +4231,12 @@ onBeforeUnmount(() => {
 
 
   .carousel-hint-arrow {
-    color: var(--gold);
 
-    font-size: 15px;
+    color:
+      var(--gold);
+
+    font-size:
+      15px;
 
     animation:
       carousel-arrow
@@ -3555,6 +4258,7 @@ onBeforeUnmount(() => {
       transform:
         translateX(20px);
     }
+
   }
 
 
@@ -3570,7 +4274,9 @@ onBeforeUnmount(() => {
       transform:
         translateX(4px);
     }
+
   }
+
 }
 
 
@@ -3581,13 +4287,15 @@ onBeforeUnmount(() => {
 @media (prefers-reduced-motion: reduce) {
 
   html {
-    scroll-behavior: auto;
+    scroll-behavior:
+      auto;
   }
 
 
   *,
   *::before,
   *::after {
+
     animation-duration:
       0.01ms !important;
 
@@ -3610,7 +4318,8 @@ onBeforeUnmount(() => {
 
 
   .hero-brand-tile {
-    opacity: 1;
+    opacity:
+      1;
   }
 
 
@@ -3618,20 +4327,25 @@ onBeforeUnmount(() => {
     width:
       min(390px, 72%);
 
-    opacity: 1;
+    opacity:
+      1;
 
-    transform: none;
+    transform:
+      none;
   }
 
 
   .hero-basmala {
-    opacity: 0.85;
+    opacity:
+      0.85;
   }
 
 
   .hero-sub {
-    opacity: 0.85;
+    opacity:
+      0.85;
   }
+
 }
 
 </style>

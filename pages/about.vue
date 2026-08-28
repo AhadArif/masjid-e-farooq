@@ -2066,79 +2066,63 @@ onBeforeUnmount(() => {
   }
 
 
+/* =========================================================
+   IDENTITY — MOBILE
+   ========================================================= */
 
-  /* IDENTITY */
-
+@media (max-width: 767px) {
   .about-identity {
-    padding:
-      82px 0;
+    padding: 40px 0;
   }
-
 
   .identity-layout {
-    flex-direction:
-      column;
-
-    align-items:
-      center;
-
-    gap:
-      38px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
   }
-
 
   .identity-card {
-    width:
-      100%;
+    width: 100%;
+    max-width: 100%;
 
-    max-width:
-      none;
+    /* IMPORTANT: remove inherited desktop height */
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
 
-    padding:
-      38px 26px;
+    align-self: stretch;
+
+    padding: 26px 20px;
+
+    /* Let content determine the card height */
+    flex: 0 0 auto;
   }
-
 
   .identity-card h2 {
-    font-size:
-      clamp(
-        42px,
-        12vw,
-        60px
-      );
+    margin: 0;
+    font-size: clamp(38px, 10vw, 52px);
+    line-height: 0.98;
   }
-
 
   .identity-card p {
-    margin-top:
-      22px;
-
-    font-size:
-      14px;
-
-    line-height:
-      1.85;
+    margin-top: 14px;
+    font-size: 13px;
+    line-height: 1.6;
   }
-
 
   .identity-emblem-wrap {
-    width:
-      170px;
-
-    flex-basis:
-      auto;
+    width: 120px;
+    height: auto;
+    flex: 0 0 auto;
   }
-
 
   .identity-emblem {
-    width:
-      170px;
-
-    height:
-      auto;
+    display: block;
+    width: 120px;
+    height: auto;
   }
-
-
+}
 
   /* DATE */
 

@@ -2,7 +2,7 @@
 const navLinks = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },
-  { label: "Prayer Times", href: "/prayer-times" },
+  { label: "Prayer Times", href: "/prayer-time" },
   { label: "Events", href: "/events" },
   { label: "Gallery", href: "/gallery" },
   { label: "Contact", href: "/contact" },

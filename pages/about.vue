@@ -1,38 +1,334 @@
 <script setup>
+import {
+  ref,
+  onMounted,
+  onBeforeUnmount,
+} from "vue";
 
 /* =========================================================
    SEO
    ========================================================= */
 
 useSeoMeta({
-  title: "About Us — Masjid E Farooq, Frazer Town",
+
+  title:
+    "About Us — Masjid E Farooq, Frazer Town",
+
   description:
     "Learn about the history, vision, and community behind Masjid E Farooq — a new mosque opened in January 2026 in Frazer Town, Bengaluru, Karnataka.",
-  ogTitle: "About Masjid E Farooq — Frazer Town, Bengaluru",
+
+  ogTitle:
+    "About Masjid E Farooq — Frazer Town, Bengaluru",
+
   ogDescription:
     "The history, vision, and community behind Masjid E Farooq, Frazer Town, Bengaluru — opened 1st January 2026.",
-  ogUrl: "https://masjidefarooq.com/about",
-  ogType: "website",
-  ogImage: "https://masjidefarooq.com/image.png",
-  ogLocale: "en_IN",
-  ogSiteName: "Masjid E Farooq",
-  twitterCard: "summary_large_image",
-  twitterTitle: "About Masjid E Farooq — Frazer Town, Bengaluru",
+
+  ogUrl:
+    "https://masjidefarooq.com/about",
+
+  ogType:
+    "website",
+
+  ogImage:
+    "https://masjidefarooq.com/image.png",
+
+  ogLocale:
+    "en_IN",
+
+  ogSiteName:
+    "Masjid E Farooq",
+
+  twitterCard:
+    "summary_large_image",
+
+  twitterTitle:
+    "About Masjid E Farooq — Frazer Town, Bengaluru",
+
   twitterDescription:
     "The story behind Masjid E Farooq — opened January 2026 in Frazer Town, Bengaluru.",
-  twitterImage: "https://masjidefarooq.com/image.png",
+
+  twitterImage:
+    "https://masjidefarooq.com/image.png",
+
 });
 
 useHead({
-  link: [{ rel: "canonical", href: "https://masjidefarooq.com/about" }],
+
+  link: [
+    {
+      rel: "canonical",
+      href: "https://masjidefarooq.com/about",
+    },
+  ],
+
 });
 
+
+/* =========================================================
+   DATE COUNTER
+   ========================================================= */
+
+const displayDay = ref("00");
+const displayMonth = ref("00");
+const displayYear = ref("0000");
+
+let counterObserver = null;
+let counterFrames = [];
+let counterStarted = false;
+
+
+/* =========================================================
+   ANIMATE NUMBER
+   ========================================================= */
+
+function animateValue(
+  from,
+  to,
+  duration,
+  update
+) {
+
+  const start =
+    performance.now();
+
+  function tick(now) {
+
+    const progress =
+      Math.min(
+        (now - start) / duration,
+        1
+      );
+
+    // Smooth ease-out
+    const eased =
+      1 -
+      Math.pow(
+        1 - progress,
+        4
+      );
+
+    const value =
+      Math.round(
+        from +
+        (to - from) *
+        eased
+      );
+
+    update(value);
+
+    if (progress < 1) {
+
+      const frame =
+        requestAnimationFrame(
+          tick
+        );
+
+      counterFrames.push(frame);
+
+    }
+
+  }
+
+  const frame =
+    requestAnimationFrame(
+      tick
+    );
+
+  counterFrames.push(frame);
+}
+
+
+/* =========================================================
+   START DATE COUNTER
+   ========================================================= */
+
+function startDateCounter() {
+
+  if (counterStarted) return;
+
+  counterStarted = true;
+
+
+  /* =======================================================
+     REDUCED MOTION
+     ======================================================= */
+
+  if (
+    window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches
+  ) {
+
+    displayDay.value =
+      "01";
+
+    displayMonth.value =
+      "01";
+
+    displayYear.value =
+      "2026";
+
+    return;
+  }
+
+
+  /* =======================================================
+     DAY
+     ======================================================= */
+
+  animateValue(
+    0,
+    1,
+    650,
+    (value) => {
+
+      displayDay.value =
+        String(value)
+          .padStart(2, "0");
+
+    }
+  );
+
+
+  /* =======================================================
+     MONTH
+     ======================================================= */
+
+  const monthTimer =
+    window.setTimeout(() => {
+
+      animateValue(
+        0,
+        1,
+        700,
+        (value) => {
+
+          displayMonth.value =
+            String(value)
+              .padStart(2, "0");
+
+        }
+      );
+
+    }, 180);
+
+  counterFrames.push(
+    monthTimer
+  );
+
+
+  /* =======================================================
+     YEAR
+     ======================================================= */
+
+  const yearTimer =
+    window.setTimeout(() => {
+
+      animateValue(
+        0,
+        2026,
+        1500,
+        (value) => {
+
+          displayYear.value =
+            String(value)
+              .padStart(4, "0");
+
+        }
+      );
+
+    }, 360);
+
+  counterFrames.push(
+    yearTimer
+  );
+
+}
+
+
+/* =========================================================
+   MOUNT
+   ========================================================= */
+
+onMounted(() => {
+
+  const dateCard =
+    document.querySelector(
+      ".date-card"
+    );
+
+  if (!dateCard) return;
+
+
+  counterObserver =
+    new IntersectionObserver(
+      (entries) => {
+
+        if (
+          entries[0]?.isIntersecting
+        ) {
+
+          startDateCounter();
+
+          counterObserver?.disconnect();
+
+        }
+
+      },
+      {
+        threshold: 0.35,
+      }
+    );
+
+
+  counterObserver.observe(
+    dateCard
+  );
+
+});
+
+
+/* =========================================================
+   CLEANUP
+   ========================================================= */
+
+onBeforeUnmount(() => {
+
+  counterObserver?.disconnect();
+
+
+  counterFrames.forEach(
+    (item) => {
+
+      if (
+        typeof item === "number"
+      ) {
+
+        cancelAnimationFrame(
+          item
+        );
+
+      } else {
+
+        clearTimeout(
+          item
+        );
+
+      }
+
+    }
+  );
+
+  counterFrames = [];
+
+});
 </script>
 
 
 <template>
 
   <main class="about-page">
+
 
     <!-- =====================================================
          ABOUT HERO
@@ -47,18 +343,24 @@ useHead({
         </span>
 
         <h1>
+
           The Culmination of
-          <em>Years of Dreams</em>
+
+          <em>
+            Years of Dreams
+          </em>
+
         </h1>
 
         <p>
-          Masjid E Farooq was built for the people of Fraser Town —
-          a place to pray, gather, and belong.
+          Masjid E Farooq was built for the people of
+          Fraser Town — a place to pray, gather, and belong.
         </p>
 
       </div>
 
     </section>
+
 
 
     <!-- =====================================================
@@ -71,9 +373,8 @@ useHead({
 
         <div class="story-grid">
 
-          <!-- =================================================
-               LEFT: HEADING + COPY
-               ================================================= -->
+
+          <!-- LEFT -->
 
           <div class="story-left">
 
@@ -84,9 +385,13 @@ useHead({
               </span>
 
               <h2 class="story-h2">
+
                 A Masjid Built
+
                 <br />
+
                 With Purpose
+
               </h2>
 
             </div>
@@ -121,9 +426,8 @@ useHead({
           </div>
 
 
-          <!-- =================================================
-               RIGHT: PLAQUE IMAGE
-               ================================================= -->
+
+          <!-- RIGHT: PLAQUE -->
 
           <div class="story-image-card">
 
@@ -141,6 +445,7 @@ useHead({
     </section>
 
 
+
     <!-- =====================================================
          IDENTITY
          ===================================================== -->
@@ -151,9 +456,6 @@ useHead({
 
         <div class="identity-layout">
 
-          <!-- =================================================
-               IDENTITY CARD
-               ================================================= -->
 
           <div class="identity-card">
 
@@ -174,14 +476,10 @@ useHead({
           </div>
 
 
-          <!-- =================================================
-               EMBLEM — OUTSIDE THE CARD
-               ================================================= -->
-
           <div class="identity-emblem-wrap">
 
             <img
-              src="public/image.png"
+              src="/image.png"
               alt="Masjid E Farooq emblem"
               class="identity-emblem"
             />
@@ -193,6 +491,7 @@ useHead({
       </div>
 
     </section>
+
 
 
     <!-- =====================================================
@@ -209,9 +508,42 @@ useHead({
             Inauguration
           </span>
 
-          <strong class="date-number">
-            01 · 01 · 2026
+
+          <strong
+            class="date-number"
+            aria-label="1 January 2026"
+          >
+
+            <span class="date-part">
+              {{ displayDay }}
+            </span>
+
+            <span
+              class="date-dot"
+              aria-hidden="true"
+            >
+              ·
+            </span>
+
+            <span class="date-part">
+              {{ displayMonth }}
+            </span>
+
+            <span
+              class="date-dot"
+              aria-hidden="true"
+            >
+              ·
+            </span>
+
+            <span
+              class="date-part date-year"
+            >
+              {{ displayYear }}
+            </span>
+
           </strong>
+
 
           <span class="date-hijri">
             11th Rajab 1447 AH
@@ -222,6 +554,7 @@ useHead({
       </div>
 
     </section>
+
 
 
     <!-- =====================================================
@@ -239,9 +572,13 @@ useHead({
           </span>
 
           <h2 class="founder-h2">
+
             Mohammed
+
             <br />
+
             Fuzail Farook
+
           </h2>
 
         </div>
@@ -250,11 +587,13 @@ useHead({
         <div>
 
           <p class="founder-p">
+
             Masjid E Farooq was founded with the vision of
             creating a lasting place of faith and community
             for the people of Fraser Town. His dedication
             and generosity made this masjid a reality for
             generations to come.
+
           </p>
 
         </div>
@@ -262,6 +601,7 @@ useHead({
       </div>
 
     </section>
+
 
 
     <!-- =====================================================
@@ -283,9 +623,11 @@ useHead({
           </h2>
 
           <p class="team-p">
+
             The masjid is guided by a dedicated team of scholars,
             staff, and volunteers who ensure every aspect of
             Masjid E Farooq runs with care, sincerity, and purpose.
+
           </p>
 
         </div>
@@ -294,7 +636,7 @@ useHead({
         <div class="team-image-wrap">
 
           <img
-            src="public/images/team.png"
+            src="/images/team.png"
             alt="The team of Masjid E Farooq"
           />
 
@@ -305,8 +647,9 @@ useHead({
     </section>
 
 
+
     <!-- =====================================================
-         WHATSAPP COMMUNITY
+         COMMUNITY + MAP
          ===================================================== -->
 
     <section class="about-closing section-shell">
@@ -315,9 +658,8 @@ useHead({
 
         <div class="community-layout">
 
-          <!-- =================================================
-               LEFT: TEXT
-               ================================================= -->
+
+          <!-- LEFT -->
 
           <div class="community-copy">
 
@@ -326,16 +668,25 @@ useHead({
             </span>
 
             <h2>
+
               A Place
+
               <br />
+
               Everyone Belongs.
+
             </h2>
 
             <p>
+
               Stay connected with Masjid E Farooq through
               our WhatsApp Community for announcements,
               updates, events and important information.
+
             </p>
+
+
+            <!-- WHATSAPP -->
 
             <a
               href="https://whatsapp.com/channel/0029VbCWQmrF1YlbtRyNpw1Z"
@@ -365,9 +716,11 @@ useHead({
 
               </svg>
 
+
               <span>
                 Follow our Community
               </span>
+
 
               <span class="community-arrow">
                 →
@@ -378,25 +731,18 @@ useHead({
           </div>
 
 
-          <!-- =================================================
-               RIGHT: COMMUNITY IMAGE PLACEHOLDER
-               ================================================= -->
 
-          <div class="community-image-wrap">
+          <!-- RIGHT: MAP -->
 
-            <!--
-              Replace this placeholder later with:
+          <div class="community-map-wrap">
 
-              <img
-                src="/images/whatsapp-community.png"
-                alt="Masjid E Farooq WhatsApp Community"
-                class="community-image"
-              />
-            -->
-
-            <span class="community-placeholder">
-              COMMUNITY IMAGE
-            </span>
+            <iframe
+              src="https://www.google.com/maps?q=Masjid%20E%20Farooq%2C%2015%20Robertson%20Road%2C%20Frazer%20Town%2C%20Bengaluru%20560005&output=embed"
+              title="Masjid E Farooq location"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen
+            ></iframe>
 
           </div>
 
@@ -406,9 +752,11 @@ useHead({
 
     </section>
 
+
   </main>
 
 </template>
+
 
 
 <style scoped>
@@ -418,35 +766,50 @@ useHead({
    ========================================================= */
 
 .about-page {
-  background: var(--bg);
+  background:
+    var(--bg);
 }
 
 
 .content {
   width:
-    min(1380px, calc(100% - 96px));
+    min(
+      1380px,
+      calc(100% - 96px)
+    );
 
-  margin-inline: auto;
+  margin-inline:
+    auto;
 }
 
 
 .eyebrow {
-  display: block;
+  display:
+    block;
 
-  margin-bottom: 14px;
+  margin-bottom:
+    14px;
 
-  color: var(--gold);
+  color:
+    var(--gold);
 
-  font-family: "Inter", sans-serif;
+  font-family:
+    "Inter",
+    sans-serif;
 
-  font-size: 9px;
+  font-size:
+    9px;
 
-  font-weight: 600;
+  font-weight:
+    600;
 
-  letter-spacing: 0.2em;
+  letter-spacing:
+    0.2em;
 
-  text-transform: uppercase;
+  text-transform:
+    uppercase;
 }
+
 
 
 /* =========================================================
@@ -454,16 +817,24 @@ useHead({
    ========================================================= */
 
 .about-hero {
-  min-height: 72vh;
+  min-height:
+    72vh;
 
-  display: flex;
+  display:
+    flex;
 
-  align-items: center;
+  align-items:
+    center;
 
   background:
     radial-gradient(
       circle at 80% 30%,
-      rgba(184, 131, 42, 0.12),
+      rgba(
+        184,
+        131,
+        42,
+        0.12
+      ),
       transparent 35%
     ),
     var(--bg-alt);
@@ -472,44 +843,64 @@ useHead({
 
 .about-hero-inner {
   width:
-    min(850px, calc(100% - 96px));
+    min(
+      850px,
+      calc(100% - 96px)
+    );
 
-  margin-inline: auto;
+  margin-inline:
+    auto;
 }
 
 
 .about-hero h1 {
-  max-width: 800px;
+  max-width:
+    800px;
 
-  color: var(--text);
+  color:
+    var(--text);
 
   font-size:
-    clamp(54px, 7vw, 100px);
+    clamp(
+      54px,
+      7vw,
+      100px
+    );
 
-  line-height: 0.92;
+  line-height:
+    0.92;
 }
 
 
 .about-hero h1 em {
-  display: block;
+  display:
+    block;
 
-  color: var(--gold);
+  color:
+    var(--gold);
 
-  font-style: normal;
+  font-style:
+    normal;
 }
 
 
 .about-hero p {
-  max-width: 600px;
+  max-width:
+    600px;
 
-  margin-top: 32px;
+  margin-top:
+    32px;
 
-  color: var(--text-muted);
+  color:
+    var(--text-muted);
 
-  font-size: 15px;
+  font-size:
+    15px;
 
-  line-height: 1.9;
+  line-height:
+    1.9;
 }
+
 
 
 /* =========================================================
@@ -520,47 +911,57 @@ useHead({
   padding:
     100px 0 110px;
 
-  background: var(--bg);
+  background:
+    var(--bg);
 }
 
 
 .story-grid {
-  display: grid;
+  display:
+    grid;
 
   grid-template-columns:
     0.86fr 1.14fr;
 
-  gap: 60px;
+  gap:
+    60px;
 
-  align-items: start;
+  align-items:
+    start;
 }
 
 
-/* =========================================================
-   STORY LEFT
-   ========================================================= */
-
 .story-left {
-  display: flex;
+  display:
+    flex;
 
-  flex-direction: column;
+  flex-direction:
+    column;
 }
 
 
 .story-heading {
-  margin-bottom: 36px;
+  margin-bottom:
+    36px;
 }
 
 
 .story-h2 {
-  margin: 0;
+  margin:
+    0;
 
-  color: var(--text);
+  color:
+    var(--text);
 
   font-size:
-    clamp(38px, 4.5vw, 62px);
+    clamp(
+      38px,
+      4.5vw,
+      62px
+    );
 
-  line-height: 1;
+  line-height:
+    1;
 }
 
 
@@ -568,85 +969,131 @@ useHead({
   margin:
     0 0 20px;
 
-  color: var(--text-muted);
+  color:
+    var(--text-muted);
 
-  font-size: 15px;
+  font-size:
+    15px;
 
-  line-height: 1.9;
+  line-height:
+    1.9;
 }
 
 
 .story-copy p:last-child {
-  margin-bottom: 0;
+  margin-bottom:
+    0;
 }
 
 
+
 /* =========================================================
-   PLAQUE IMAGE CARD
+   PLAQUE
    ========================================================= */
 
 .story-image-card {
-  position: relative;
+  position:
+    relative;
 
-  width: 100%;
+  width:
+    100%;
 
-  background: var(--surface);
+  background:
+    var(--surface);
 
-  border: 1px solid var(--gold);
+  border:
+    1px solid
+    var(--gold);
 
-  border-radius: var(--radius-lg);
+  border-radius:
+    var(--radius-lg);
 
-  overflow: hidden;
+  overflow:
+    hidden;
 
-  padding: 14px;
+  padding:
+    14px;
 
   box-shadow:
     inset 0 0 0 2px var(--surface),
-    inset 0 0 0 3px rgba(184, 131, 42, 0.72),
-    0 14px 50px rgba(40, 32, 22, 0.14);
+    inset 0 0 0 3px rgba(
+      184,
+      131,
+      42,
+      0.72
+    ),
+    0 14px 50px rgba(
+      40,
+      32,
+      22,
+      0.14
+    );
 
-  display: flex;
+  display:
+    flex;
 
-  align-items: center;
+  align-items:
+    center;
 
-  justify-content: center;
+  justify-content:
+    center;
 }
 
 
 .story-image-card::before {
-  content: "";
+  content:
+    "";
 
-  position: absolute;
+  position:
+    absolute;
 
-  inset: 7px;
+  inset:
+    7px;
 
   border:
     1px solid
-    rgba(184, 131, 42, 0.45);
+    rgba(
+      184,
+      131,
+      42,
+      0.45
+    );
 
   border-radius:
-    calc(var(--radius-lg) - 4px);
+    calc(
+      var(--radius-lg) - 4px
+    );
 
-  pointer-events: none;
+  pointer-events:
+    none;
 
-  z-index: 2;
+  z-index:
+    2;
 }
 
 
 .story-image-card img {
-  position: relative;
+  position:
+    relative;
 
-  z-index: 1;
+  z-index:
+    1;
 
-  width: 100%;
+  width:
+    100%;
 
-  height: auto;
+  height:
+    auto;
 
-  display: block;
+  display:
+    block;
 
   border-radius:
-    calc(var(--radius-lg) - 4px);
+    calc(
+      var(--radius-lg) - 4px
+    );
 }
+
 
 
 /* =========================================================
@@ -657,98 +1104,142 @@ useHead({
   padding:
     110px 0;
 
-  background: var(--surface);
+  background:
+    var(--surface);
 }
 
 
 .identity-layout {
-  display: flex;
+  display:
+    flex;
 
-  align-items: center;
+  align-items:
+    center;
 
-  justify-content: flex-start;
+  justify-content:
+    flex-start;
 
-  gap: 170px;
+  gap:
+    170px;
 }
 
 
 .identity-card {
-  max-width: 850px;
+  max-width:
+    850px;
 
   flex:
     0 1 850px;
 
-  padding: 70px;
+  padding:
+    70px;
 
   background:
     radial-gradient(
       circle at 0% 0%,
-      rgba(184, 131, 42, 0.12),
+      rgba(
+        184,
+        131,
+        42,
+        0.12
+      ),
       transparent 45%
     ),
     var(--surface-soft);
 
   border:
     1px solid
-    rgba(255, 255, 255, 0.08);
+    rgba(
+      255,
+      255,
+      255,
+      0.08
+    );
 
-  border-radius: var(--radius-lg);
+  border-radius:
+    var(--radius-lg);
 }
 
 
 .identity-card h2 {
-  max-width: 700px;
+  max-width:
+    700px;
 
-  color: var(--text-light);
+  color:
+    var(--text-light);
 
   font-size:
-    clamp(42px, 5vw, 70px);
+    clamp(
+      42px,
+      5vw,
+      70px
+    );
 
-  line-height: 0.95;
+  line-height:
+    0.95;
 }
 
 
 .identity-card p {
-  max-width: 650px;
+  max-width:
+    650px;
 
-  margin-top: 28px;
+  margin-top:
+    28px;
 
   color:
-    rgba(245, 239, 228, 0.68);
+    rgba(
+      245,
+      239,
+      228,
+      0.68
+    );
 
-  font-size: 15px;
+  font-size:
+    15px;
 
-  line-height: 1.9;
+  line-height:
+    1.9;
 }
 
 
+
 /* =========================================================
-   IDENTITY EMBLEM — OUTSIDE CARD
+   EMBLEM
    ========================================================= */
 
 .identity-emblem-wrap {
   flex:
     0 0 260px;
 
-  width: 260px;
+  width:
+    260px;
 
-  display: flex;
+  display:
+    flex;
 
-  align-items: center;
+  align-items:
+    center;
 
-  justify-content: center;
+  justify-content:
+    center;
 }
 
 
 .identity-emblem {
-  width: 100%;
+  width:
+    100%;
 
-  height: auto;
+  height:
+    auto;
 
-  display: block;
+  display:
+    block;
 
-  object-fit: contain;
+  object-fit:
+    contain;
 }
+
 
 
 /* =========================================================
@@ -759,58 +1250,134 @@ useHead({
   padding:
     130px 0;
 
-  background: var(--bg-alt);
+  background:
+    var(--bg-alt);
 }
 
 
 .date-card {
-  display: flex;
+  display:
+    flex;
 
-  flex-direction: column;
+  flex-direction:
+    column;
 
-  align-items: center;
+  align-items:
+    center;
 
-  text-align: center;
+  text-align:
+    center;
 }
 
 
 .date-number {
-  display: block;
+  display:
+    flex;
 
-  margin-top: 8px;
+  align-items:
+    center;
 
-  color: var(--text);
+  justify-content:
+    center;
 
-  font-family: "Inter", sans-serif;
+  gap:
+    0.18em;
+
+  margin-top:
+    8px;
+
+  color:
+    var(--text);
+
+  font-family:
+    "Inter",
+    sans-serif;
 
   font-size:
-    clamp(48px, 7vw, 92px);
+    clamp(
+      48px,
+      7vw,
+      92px
+    );
 
-  font-weight: 300;
+  font-weight:
+    300;
 
-  letter-spacing: 0.12em;
+  letter-spacing:
+    0.08em;
 
-  line-height: 1;
+  line-height:
+    1;
+
+  font-variant-numeric:
+    tabular-nums;
+
+  white-space:
+    nowrap;
+}
+
+
+.date-part {
+  display:
+    inline-block;
+
+  min-width:
+    2ch;
+
+  text-align:
+    center;
+}
+
+
+.date-year {
+  min-width:
+    4ch;
+}
+
+
+.date-dot {
+  display:
+    inline-block;
+
+  color:
+    var(--gold-muted);
+
+  font-family:
+    "Cormorant Garamond",
+    serif;
+
+  font-weight:
+    400;
 }
 
 
 .date-hijri {
-  display: block;
+  display:
+    block;
 
-  margin-top: 20px;
+  margin-top:
+    20px;
 
-  color: var(--gold);
+  color:
+    var(--gold);
 
-  font-family: "Inter", sans-serif;
+  font-family:
+    "Inter",
+    sans-serif;
 
-  font-size: 10px;
+  font-size:
+    10px;
 
-  font-weight: 600;
+  font-weight:
+    600;
 
-  letter-spacing: 0.2em;
+  letter-spacing:
+    0.2em;
 
-  text-transform: uppercase;
+  text-transform:
+    uppercase;
 }
+
 
 
 /* =========================================================
@@ -821,45 +1388,62 @@ useHead({
   padding:
     120px 0;
 
-  background: var(--bg);
+  background:
+    var(--bg);
 }
 
 
 .founder-grid {
-  display: grid;
+  display:
+    grid;
 
   grid-template-columns:
     1fr 1fr;
 
-  gap: 80px;
+  gap:
+    80px;
 
-  align-items: center;
+  align-items:
+    center;
 }
 
 
 .founder-h2 {
-  margin: 0;
+  margin:
+    0;
 
-  color: var(--text);
+  color:
+    var(--text);
 
   font-size:
-    clamp(42px, 5vw, 68px);
+    clamp(
+      42px,
+      5vw,
+      68px
+    );
 
-  line-height: 1;
+  line-height:
+    1;
 }
 
 
 .founder-p {
-  max-width: 520px;
+  max-width:
+    520px;
 
-  margin: 0;
+  margin:
+    0;
 
-  color: var(--text-muted);
+  color:
+    var(--text-muted);
 
-  font-size: 15px;
+  font-size:
+    15px;
 
-  line-height: 1.9;
+  line-height:
+    1.9;
 }
+
 
 
 /* =========================================================
@@ -870,14 +1454,17 @@ useHead({
   padding:
     120px 0;
 
-  background: var(--bg-alt);
+  background:
+    var(--bg-alt);
 }
 
 
 .team-header {
-  max-width: 680px;
+  max-width:
+    680px;
 
-  margin-bottom: 56px;
+  margin-bottom:
+    56px;
 }
 
 
@@ -885,73 +1472,100 @@ useHead({
   margin:
     0 0 18px;
 
-  color: var(--text);
+  color:
+    var(--text);
 
   font-size:
-    clamp(40px, 5vw, 68px);
+    clamp(
+      40px,
+      5vw,
+      68px
+    );
 
-  line-height: 0.95;
+  line-height:
+    0.95;
 }
 
 
 .team-p {
-  margin: 0;
+  margin:
+    0;
 
-  color: var(--text-muted);
+  color:
+    var(--text-muted);
 
-  font-size: 15px;
+  font-size:
+    15px;
 
-  line-height: 1.9;
+  line-height:
+    1.9;
 }
 
 
-/* =========================================================
-   TEAM IMAGE
-   ========================================================= */
-
 .team-image-wrap {
-  width: 100%;
+  width:
+    100%;
 
-  overflow: hidden;
+  overflow:
+    hidden;
 
   border:
     1px solid
     var(--border);
 
-  border-radius: var(--radius-lg);
+  border-radius:
+    var(--radius-lg);
 
-  background: var(--surface);
+  background:
+    var(--surface);
 
   box-shadow:
     0 10px 45px
-    rgba(40, 32, 22, 0.10);
+    rgba(
+      40,
+      32,
+      22,
+      0.10
+    );
 }
 
 
 .team-image-wrap img {
-  width: 100%;
+  width:
+    100%;
 
-  height: auto;
+  height:
+    auto;
 
-  display: block;
+  display:
+    block;
 }
 
 
+
 /* =========================================================
-   WHATSAPP COMMUNITY
+   COMMUNITY
    ========================================================= */
 
 .about-closing {
-  min-height: 55vh;
+  min-height:
+    55vh;
 
-  display: flex;
+  display:
+    flex;
 
-  align-items: center;
+  align-items:
+    center;
 
   background:
     radial-gradient(
       circle at 75% 50%,
-      rgba(184, 131, 42, 0.08),
+      rgba(
+        184,
+        131,
+        42,
+        0.08
+      ),
       transparent 40%
     ),
     var(--surface);
@@ -959,195 +1573,299 @@ useHead({
 
 
 .community-layout {
-  display: grid;
+  display:
+    grid;
 
   grid-template-columns:
     1.15fr 0.85fr;
 
-  gap: 90px;
+  gap:
+    90px;
 
-  align-items: center;
+  align-items:
+    center;
 }
 
 
 .community-copy {
-  max-width: 720px;
+  max-width:
+    720px;
 }
 
 
 .community-copy h2 {
-  margin: 0;
+  margin:
+    0;
 
-  color: var(--text-light);
+  color:
+    var(--text-light);
 
   font-size:
-    clamp(50px, 7vw, 100px);
+    clamp(
+      50px,
+      7vw,
+      100px
+    );
 
-  line-height: 0.9;
+  line-height:
+    0.9;
 }
 
 
 .community-copy p {
-  max-width: 560px;
+  max-width:
+    560px;
 
   margin:
     28px 0 30px;
 
   color:
-    rgba(245, 239, 228, 0.62);
+    rgba(
+      245,
+      239,
+      228,
+      0.62
+    );
 
-  font-size: 15px;
+  font-size:
+    15px;
 
-  line-height: 1.9;
+  line-height:
+    1.9;
 }
 
 
+
 /* =========================================================
-   WHATSAPP BUTTON
+   WHATSAPP
    ========================================================= */
 
 .community-button {
-  display: inline-flex;
+  display:
+    inline-flex;
 
-  align-items: center;
+  align-items:
+    center;
 
-  justify-content: center;
+  justify-content:
+    center;
 
-  gap: 9px;
+  gap:
+    9px;
 
-  min-height: 44px;
+  min-height:
+    44px;
 
   padding:
     11px 17px;
 
   border:
     1px solid
-    rgba(184, 131, 42, 0.55);
+    rgba(
+      184,
+      131,
+      42,
+      0.55
+    );
 
-  border-radius: 9px;
+  border-radius:
+    9px;
 
-  background: transparent;
+  background:
+    transparent;
 
-  color: var(--gold);
+  color:
+    var(--gold);
 
-  font-family: "Inter", sans-serif;
+  font-family:
+    "Inter",
+    sans-serif;
 
-  font-size: 9px;
+  font-size:
+    9px;
 
-  font-weight: 600;
+  font-weight:
+    600;
 
-  letter-spacing: 0.12em;
+  letter-spacing:
+    0.12em;
 
-  line-height: 1;
+  line-height:
+    1;
 
-  text-transform: uppercase;
+  text-transform:
+    uppercase;
 
-  text-decoration: none;
+  text-decoration:
+    none;
 
   transition:
-    background 0.25s ease,
-    color 0.25s ease,
-    transform 0.25s ease;
+    background
+    0.25s ease,
+
+    color
+    0.25s ease,
+
+    transform
+    0.25s ease;
 }
 
 
 .whatsapp-icon {
-  width: 17px;
+  width:
+    17px;
 
-  height: 17px;
+  height:
+    17px;
 
-  flex-shrink: 0;
+  flex-shrink:
+    0;
 }
 
 
 .community-arrow {
-  margin-left: 3px;
+  margin-left:
+    3px;
 
-  font-size: 14px;
+  font-size:
+    14px;
 
-  line-height: 1;
+  line-height:
+    1;
 
   transition:
-    transform 0.25s ease;
+    transform
+    0.25s ease;
 }
 
 
-@media (hover: hover) and (pointer: fine) {
+@media (
+  hover: hover
+) and (
+  pointer: fine
+) {
 
   .community-button:hover {
-    background: var(--gold);
+    background:
+      var(--gold);
 
-    color: #17140f;
+    color:
+      #17140f;
 
-    transform: translateY(-2px);
+    transform:
+      translateY(-2px);
   }
 
 
-  .community-button:hover .community-arrow {
-    transform: translateX(3px);
+  .community-button:hover
+  .community-arrow {
+    transform:
+      translateX(3px);
   }
 
 }
+
 
 
 /* =========================================================
-   COMMUNITY IMAGE PLACEHOLDER
+   COMMUNITY MAP
    ========================================================= */
 
-.community-image-wrap {
-  width: 100%;
+.community-map-wrap {
+  position:
+    relative;
 
-  max-width: 360px;
+  width:
+    100%;
 
-  aspect-ratio: 1 / 1;
+  max-width:
+    430px;
 
-  margin-inline: auto;
+  aspect-ratio:
+    1 / 1;
 
-  display: flex;
+  margin-inline:
+    auto;
 
-  align-items: center;
-
-  justify-content: center;
-
-  overflow: hidden;
+  overflow:
+    hidden;
 
   background:
-    rgba(255, 255, 255, 0.025);
+    var(--surface);
 
   border:
     1px solid
-    rgba(184, 131, 42, 0.28);
+    rgba(
+      184,
+      131,
+      42,
+      0.35
+    );
 
   border-radius:
     var(--radius-lg);
+
+  box-shadow:
+    0 14px 50px
+    rgba(
+      0,
+      0,
+      0,
+      0.18
+    );
 }
 
 
-.community-placeholder {
-  color:
-    rgba(184, 131, 42, 0.38);
+.community-map-wrap::before {
+  content:
+    "";
 
-  font-family: "Inter", sans-serif;
+  position:
+    absolute;
 
-  font-size: 8px;
+  inset:
+    9px;
 
-  font-weight: 500;
+  z-index:
+    2;
 
-  letter-spacing: 0.18em;
+  border:
+    1px solid
+    rgba(
+      184,
+      131,
+      42,
+      0.25
+    );
 
-  text-transform: uppercase;
+  border-radius:
+    calc(
+      var(--radius-lg) - 5px
+    );
+
+  pointer-events:
+    none;
 }
 
 
-.community-image {
-  display: block;
+.community-map-wrap iframe {
+  width:
+    100%;
 
-  width: 100%;
+  height:
+    100%;
 
-  height: 100%;
+  display:
+    block;
 
-  object-fit: cover;
+  border:
+    0;
+
+  filter:
+    saturate(0.72)
+    sepia(0.08);
 }
+
 
 
 /* =========================================================
@@ -1158,7 +1876,10 @@ useHead({
 
   .content {
     width:
-      min(calc(100% - 56px), 1000px);
+      min(
+        calc(100% - 56px),
+        1000px
+      );
   }
 
 
@@ -1166,48 +1887,67 @@ useHead({
     grid-template-columns:
       0.9fr 1.1fr;
 
-    gap: 42px;
+    gap:
+      42px;
   }
 
 
   .story-image-card {
-    padding: 12px;
+    padding:
+      12px;
   }
 
 
   .identity-layout {
-    gap: 40px;
+    gap:
+      40px;
   }
 
 
   .identity-card {
-    padding: 55px;
+    padding:
+      55px;
   }
 
 
   .identity-emblem-wrap {
-    flex-basis: 200px;
+    flex-basis:
+      200px;
 
-    width: 200px;
+    width:
+      200px;
   }
 
 
   .founder-grid {
-    gap: 50px;
+    gap:
+      50px;
   }
 
 
   .community-layout {
-    gap: 50px;
+    gap:
+      50px;
   }
 
 
   .community-copy h2 {
     font-size:
-      clamp(48px, 6vw, 78px);
+      clamp(
+        48px,
+        6vw,
+        78px
+      );
+  }
+
+
+  .community-map-wrap {
+    max-width:
+      350px;
   }
 
 }
+
 
 
 /* =========================================================
@@ -1222,12 +1962,11 @@ useHead({
   }
 
 
-  /* =======================================================
-     HERO
-     ======================================================= */
+  /* HERO */
 
   .about-hero {
-    min-height: 72vh;
+    min-height:
+      72vh;
   }
 
 
@@ -1239,20 +1978,25 @@ useHead({
 
   .about-hero h1 {
     font-size:
-      clamp(48px, 14vw, 72px);
+      clamp(
+        48px,
+        14vw,
+        72px
+      );
   }
 
 
   .about-hero p {
-    margin-top: 26px;
+    margin-top:
+      26px;
 
-    font-size: 14px;
+    font-size:
+      14px;
   }
 
 
-  /* =======================================================
-     STORY
-     ======================================================= */
+
+  /* STORY */
 
   .about-story {
     padding:
@@ -1261,32 +2005,42 @@ useHead({
 
 
   .story-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns:
+      1fr;
 
-    gap: 42px;
+    gap:
+      42px;
   }
 
 
   .story-heading {
-    margin-bottom: 30px;
+    margin-bottom:
+      30px;
   }
 
 
   .story-h2 {
     font-size:
-      clamp(38px, 11vw, 58px);
+      clamp(
+        38px,
+        11vw,
+        58px
+      );
   }
 
 
   .story-copy p {
-    font-size: 14px;
+    font-size:
+      14px;
 
-    line-height: 1.85;
+    line-height:
+      1.85;
   }
 
 
   .story-image-card {
-    padding: 11px;
+    padding:
+      11px;
 
     border-radius:
       var(--radius-lg);
@@ -1294,22 +2048,26 @@ useHead({
 
 
   .story-image-card::before {
-    inset: 6px;
+    inset:
+      6px;
 
     border-radius:
-      calc(var(--radius-lg) - 5px);
+      calc(
+        var(--radius-lg) - 5px
+      );
   }
 
 
   .story-image-card img {
     border-radius:
-      calc(var(--radius-lg) - 5px);
+      calc(
+        var(--radius-lg) - 5px
+      );
   }
 
 
-  /* =======================================================
-     IDENTITY
-     ======================================================= */
+
+  /* IDENTITY */
 
   .about-identity {
     padding:
@@ -1318,18 +2076,23 @@ useHead({
 
 
   .identity-layout {
-    flex-direction: column;
+    flex-direction:
+      column;
 
-    align-items: center;
+    align-items:
+      center;
 
-    gap: 38px;
+    gap:
+      38px;
   }
 
 
   .identity-card {
-    width: 100%;
+    width:
+      100%;
 
-    max-width: none;
+    max-width:
+      none;
 
     padding:
       38px 26px;
@@ -1338,36 +2101,46 @@ useHead({
 
   .identity-card h2 {
     font-size:
-      clamp(42px, 12vw, 60px);
+      clamp(
+        42px,
+        12vw,
+        60px
+      );
   }
 
 
   .identity-card p {
-    margin-top: 22px;
+    margin-top:
+      22px;
 
-    font-size: 14px;
+    font-size:
+      14px;
 
-    line-height: 1.85;
+    line-height:
+      1.85;
   }
 
 
   .identity-emblem-wrap {
-    width: 170px;
+    width:
+      170px;
 
-    flex-basis: auto;
+    flex-basis:
+      auto;
   }
 
 
   .identity-emblem {
-    width: 170px;
+    width:
+      170px;
 
-    height: auto;
+    height:
+      auto;
   }
 
 
-  /* =======================================================
-     DATE
-     ======================================================= */
+
+  /* DATE */
 
   .about-date {
     padding:
@@ -1377,26 +2150,34 @@ useHead({
 
   .date-number {
     font-size:
-      clamp(48px, 15vw, 76px);
+      clamp(
+        48px,
+        15vw,
+        76px
+      );
+
+    gap:
+      0.12em;
 
     letter-spacing:
-      0.04em;
+      0.03em;
   }
 
 
   .date-hijri {
-    margin-top: 18px;
+    margin-top:
+      18px;
 
-    font-size: 9px;
+    font-size:
+      9px;
 
     letter-spacing:
       0.16em;
   }
 
 
-  /* =======================================================
-     FOUNDER
-     ======================================================= */
+
+  /* FOUNDER */
 
   .about-founder {
     padding:
@@ -1405,28 +2186,35 @@ useHead({
 
 
   .founder-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns:
+      1fr;
 
-    gap: 30px;
+    gap:
+      30px;
   }
 
 
   .founder-h2 {
     font-size:
-      clamp(42px, 12vw, 62px);
+      clamp(
+        42px,
+        12vw,
+        62px
+      );
   }
 
 
   .founder-p {
-    font-size: 14px;
+    font-size:
+      14px;
 
-    line-height: 1.85;
+    line-height:
+      1.85;
   }
 
 
-  /* =======================================================
-     TEAM
-     ======================================================= */
+
+  /* TEAM */
 
   .about-team {
     padding:
@@ -1435,20 +2223,27 @@ useHead({
 
 
   .team-header {
-    margin-bottom: 36px;
+    margin-bottom:
+      36px;
   }
 
 
   .team-h2 {
     font-size:
-      clamp(42px, 12vw, 62px);
+      clamp(
+        42px,
+        12vw,
+        62px
+      );
   }
 
 
   .team-p {
-    font-size: 14px;
+    font-size:
+      14px;
 
-    line-height: 1.85;
+    line-height:
+      1.85;
   }
 
 
@@ -1458,12 +2253,12 @@ useHead({
   }
 
 
-  /* =======================================================
-     WHATSAPP COMMUNITY
-     ======================================================= */
+
+  /* COMMUNITY */
 
   .about-closing {
-    min-height: auto;
+    min-height:
+      auto;
 
     padding:
       90px 0;
@@ -1471,38 +2266,51 @@ useHead({
 
 
   .community-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns:
+      1fr;
 
-    gap: 48px;
+    gap:
+      48px;
   }
 
 
   .community-copy h2 {
     font-size:
-      clamp(50px, 14vw, 78px);
+      clamp(
+        50px,
+        14vw,
+        78px
+      );
   }
 
 
   .community-copy p {
-    margin-top: 24px;
+    margin-top:
+      24px;
 
-    font-size: 14px;
+    font-size:
+      14px;
 
-    line-height: 1.85;
+    line-height:
+      1.85;
   }
 
 
-  .community-image-wrap {
-    width: 100%;
+  .community-map-wrap {
+    width:
+      100%;
 
-    max-width: 280px;
+    max-width:
+      320px;
 
-    margin-inline: auto;
+    margin-inline:
+      auto;
   }
 
 
   .community-button {
-    min-height: 44px;
+    min-height:
+      44px;
   }
 
 }

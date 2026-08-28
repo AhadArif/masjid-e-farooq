@@ -9,6 +9,7 @@ useSeoMeta({
   title: "Contact — Masjid E Farooq, Frazer Town",
   description:
     "Get in touch with Masjid E Farooq, Frazer Town, Bengaluru. Located at 15 Robertson Road, PIN 560005. Reach us for enquiries, events, and community matters.",
+
   ogTitle: "Contact — Masjid E Farooq",
   ogDescription:
     "Contact Masjid E Farooq at 15 Robertson Road, Frazer Town, Bengaluru — 560005.",
@@ -17,6 +18,7 @@ useSeoMeta({
   ogImage: "https://masjidefarooq.com/image.png",
   ogLocale: "en_IN",
   ogSiteName: "Masjid E Farooq",
+
   twitterCard: "summary_large_image",
   twitterTitle: "Contact — Masjid E Farooq",
   twitterDescription:
@@ -25,7 +27,12 @@ useSeoMeta({
 });
 
 useHead({
-  link: [{ rel: "canonical", href: "https://masjidefarooq.com/contact" }],
+  link: [
+    {
+      rel: "canonical",
+      href: "https://masjidefarooq.com/contact",
+    },
+  ],
 });
 
 
@@ -69,8 +76,6 @@ function handleSubmit() {
 
   <div class="contact-page">
 
-
-
     <main>
 
       <section class="contact-section section-shell">
@@ -108,9 +113,10 @@ function handleSubmit() {
 
           <div class="contact-layout">
 
-            <!-- ===============================================
+
+            <!-- =================================================
                  FORM CARD
-                 =============================================== -->
+                 ================================================= -->
 
             <div class="contact-form-card">
 
@@ -127,7 +133,7 @@ function handleSubmit() {
               </div>
 
 
-              <!-- SUCCESS MESSAGE -->
+              <!-- SUCCESS -->
 
               <div
                 v-if="submitted"
@@ -213,8 +219,13 @@ function handleSubmit() {
                   <div class="field">
 
                     <label for="email">
+
                       Email Address
-                      <span>Optional</span>
+
+                      <span>
+                        Optional
+                      </span>
+
                     </label>
 
                     <input
@@ -292,9 +303,9 @@ function handleSubmit() {
             </div>
 
 
-            <!-- ===============================================
+            <!-- =================================================
                  LOCATION CARD
-                 =============================================== -->
+                 ================================================= -->
 
             <div class="location-card">
 
@@ -319,12 +330,15 @@ function handleSubmit() {
               </div>
 
 
-              <!-- MAP -->
+              <!-- =================================================
+                   NORMAL GOOGLE MAP EMBED
+                   NO API KEY
+                   ================================================= -->
 
               <div class="map-wrapper">
 
                 <iframe
-                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3887.5741565802!2d77.6093!3d12.9876!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae17c0e4b9f0c5%3A0x1b8e4b8b8b8b8b8b!2sMasjid%20E%20Farooq!5e0!3m2!1sen!2sin!4v1693000000000!5m2!1sen!2sin&output=embed"
+                  src="https://www.google.com/maps?q=Masjid%20E%20Farooq%2C%2015%20Robertson%20Road%2C%20Frazer%20Town%2C%20Bengaluru%20560005&output=embed"
                   title="Masjid E Farooq location"
                   loading="lazy"
                   referrerpolicy="no-referrer-when-downgrade"
@@ -334,7 +348,9 @@ function handleSubmit() {
               </div>
 
 
-              <!-- ADDRESS -->
+              <!-- =================================================
+                   ADDRESS
+                   ================================================= -->
 
               <div class="location-details">
 
@@ -345,7 +361,7 @@ function handleSubmit() {
                   </span>
 
                   <p>
-                    15/1 Robertson Road,
+                    15 Robertson Road,
                     <br />
                     Frazer Town,
                     <br />
@@ -369,6 +385,7 @@ function handleSubmit() {
                     rel="noopener noreferrer"
                     class="map-link"
                   >
+
                     Open in Google Maps
 
                     <span class="link-arrow">
@@ -392,6 +409,7 @@ function handleSubmit() {
 
           <div class="contact-bottom">
 
+
             <!-- EMAIL -->
 
             <a
@@ -414,7 +432,7 @@ function handleSubmit() {
             </a>
 
 
-            <!-- WHATSAPP -->
+            <!-- WHATSAPP COMMUNITY -->
 
             <a
               href="https://whatsapp.com/channel/0029VbCWQmrF1YlbtRyNpw1Z"
@@ -439,15 +457,18 @@ function handleSubmit() {
 
           </div>
 
-
         </div>
-        <!-- END .content -->
 
       </section>
 
     </main>
 
 
+    <!-- =====================================================
+         FOOTER
+         ===================================================== -->
+
+    <Footer />
 
   </div>
 
@@ -462,14 +483,24 @@ function handleSubmit() {
 
 .contact-page {
   min-height: 100vh;
-  background: var(--bg);
-  color: var(--text);
+
+  background:
+    var(--bg);
+
+  color:
+    var(--text);
 }
 
 
 .content {
-  width: min(1380px, calc(100% - 96px));
-  margin-inline: auto;
+  width:
+    min(
+      1380px,
+      calc(100% - 96px)
+    );
+
+  margin-inline:
+    auto;
 }
 
 
@@ -478,8 +509,11 @@ function handleSubmit() {
    ========================================================= */
 
 .contact-section {
-  padding: 145px 0 110px;
-  background: var(--bg);
+  padding:
+    145px 0 110px;
+
+  background:
+    var(--bg);
 }
 
 
@@ -488,44 +522,76 @@ function handleSubmit() {
    ========================================================= */
 
 .contact-heading {
-  max-width: 800px;
-  margin-bottom: 65px;
+  max-width:
+    800px;
+
+  margin-bottom:
+    65px;
 }
 
 
 .eyebrow {
-  display: block;
-  margin-bottom: 16px;
+  display:
+    block;
 
-  color: var(--gold);
+  margin-bottom:
+    16px;
 
-  font-size: 9px;
-  font-weight: 600;
+  color:
+    var(--gold);
 
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
+  font-size:
+    9px;
+
+  font-weight:
+    600;
+
+  letter-spacing:
+    0.2em;
+
+  text-transform:
+    uppercase;
 }
 
 
 .contact-heading h1 {
-  margin: 0;
+  margin:
+    0;
 
-  font-family: "Cormorant Garamond", serif;
-  font-size: clamp(65px, 9vw, 115px);
-  font-weight: 400;
+  font-family:
+    "Cormorant Garamond",
+    serif;
 
-  line-height: 0.82;
+  font-size:
+    clamp(
+      65px,
+      9vw,
+      115px
+    );
+
+  font-weight:
+    400;
+
+  line-height:
+    0.82;
 }
 
 
 .contact-heading p {
-  max-width: 590px;
-  margin-top: 30px;
+  max-width:
+    590px;
 
-  color: var(--text-muted);
+  margin-top:
+    30px;
 
-  font-size: 14px;
-  line-height: 1.85;
+  color:
+    var(--text-muted);
+
+  font-size:
+    14px;
+
+  line-height:
+    1.85;
 }
 
 
@@ -534,15 +600,18 @@ function handleSubmit() {
    ========================================================= */
 
 .contact-layout {
-  display: grid;
+  display:
+    grid;
 
   grid-template-columns:
     minmax(0, 1.05fr)
     minmax(0, 0.95fr);
 
-  gap: 20px;
+  gap:
+    20px;
 
-  align-items: stretch;
+  align-items:
+    stretch;
 }
 
 
@@ -551,15 +620,23 @@ function handleSubmit() {
    ========================================================= */
 
 .contact-form-card {
-  position: relative;
+  position:
+    relative;
 
-  min-height: 700px;
+  min-height:
+    700px;
 
-  padding: 38px;
+  padding:
+    38px;
 
   border:
     1px solid
-    rgba(184, 131, 42, 0.3);
+    rgba(
+      184,
+      131,
+      42,
+      0.3
+    );
 
   border-radius:
     var(--radius-lg);
@@ -574,20 +651,31 @@ function handleSubmit() {
 
 .contact-form-card::before,
 .location-card::before {
-  content: "";
+  content:
+    "";
 
-  position: absolute;
+  position:
+    absolute;
 
-  inset: 10px;
+  inset:
+    10px;
 
   border:
     1px solid
-    rgba(184, 131, 42, 0.14);
+    rgba(
+      184,
+      131,
+      42,
+      0.14
+    );
 
   border-radius:
-    calc(var(--radius-lg) - 4px);
+    calc(
+      var(--radius-lg) - 4px
+    );
 
-  pointer-events: none;
+  pointer-events:
+    none;
 }
 
 
@@ -596,41 +684,63 @@ function handleSubmit() {
    ========================================================= */
 
 .card-top {
-  position: relative;
-  z-index: 2;
+  position:
+    relative;
 
-  display: flex;
+  z-index:
+    2;
 
-  align-items: center;
-  justify-content: space-between;
+  display:
+    flex;
 
-  margin-bottom: 45px;
+  align-items:
+    center;
+
+  justify-content:
+    space-between;
+
+  margin-bottom:
+    45px;
 }
 
 
 .card-label {
-  color: var(--gold);
+  color:
+    var(--gold);
 
-  font-size: 9px;
-  font-weight: 600;
+  font-size:
+    9px;
 
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
+  font-weight:
+    600;
+
+  letter-spacing:
+    0.18em;
+
+  text-transform:
+    uppercase;
 }
 
 
 .card-number,
 .location-number {
   color:
-    rgba(184, 131, 42, 0.22);
+    rgba(
+      184,
+      131,
+      42,
+      0.22
+    );
 
   font-family:
     "Cormorant Garamond",
     serif;
 
-  font-size: 42px;
+  font-size:
+    42px;
 
-  line-height: 1;
+  line-height:
+    1;
 }
 
 
@@ -639,103 +749,153 @@ function handleSubmit() {
    ========================================================= */
 
 form {
-  position: relative;
-  z-index: 2;
+  position:
+    relative;
+
+  z-index:
+    2;
 }
 
 
 .field {
-  margin-bottom: 24px;
+  margin-bottom:
+    24px;
 }
 
 
 .field-row {
-  display: grid;
+  display:
+    grid;
 
   grid-template-columns:
     1fr 1fr;
 
-  gap: 18px;
+  gap:
+    18px;
 }
 
 
 .field label {
-  display: block;
+  display:
+    block;
 
-  margin-bottom: 9px;
+  margin-bottom:
+    9px;
 
   color:
-    rgba(245, 239, 228, 0.65);
+    rgba(
+      245,
+      239,
+      228,
+      0.65
+    );
 
-  font-size: 9px;
-  font-weight: 500;
+  font-size:
+    9px;
 
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-weight:
+    500;
+
+  letter-spacing:
+    0.12em;
+
+  text-transform:
+    uppercase;
 }
 
 
 .field label span {
-  margin-left: 6px;
+  margin-left:
+    6px;
 
   color:
-    rgba(245, 239, 228, 0.3);
+    rgba(
+      245,
+      239,
+      228,
+      0.3
+    );
 
-  font-size: 7px;
+  font-size:
+    7px;
 }
 
 
 .field input,
 .field textarea {
-  width: 100%;
+  width:
+    100%;
 
-  border: 0;
+  border:
+    0;
 
   border-bottom:
     1px solid
-    rgba(245, 239, 228, 0.18);
+    rgba(
+      245,
+      239,
+      228,
+      0.18
+    );
 
-  border-radius: 0;
+  border-radius:
+    0;
 
-  outline: none;
+  outline:
+    none;
 
-  background: transparent;
+  background:
+    transparent;
 
-  color: var(--text-light);
+  color:
+    var(--text-light);
 
   font-family:
     "Inter",
     sans-serif;
 
-  font-size: 14px;
+  font-size:
+    14px;
 
-  line-height: 1.5;
+  line-height:
+    1.5;
 
   transition:
-    border-color 0.25s ease;
+    border-color
+    0.25s ease;
 }
 
 
 .field input {
-  min-height: 42px;
+  min-height:
+    42px;
 
-  padding: 7px 0;
+  padding:
+    7px 0;
 }
 
 
 .field textarea {
-  min-height: 130px;
+  min-height:
+    130px;
 
-  padding: 10px 0;
+  padding:
+    10px 0;
 
-  resize: vertical;
+  resize:
+    vertical;
 }
 
 
 .field input::placeholder,
 .field textarea::placeholder {
   color:
-    rgba(245, 239, 228, 0.27);
+    rgba(
+      245,
+      239,
+      228,
+      0.27
+    );
 }
 
 
@@ -751,18 +911,26 @@ form {
    ========================================================= */
 
 .submit-button {
-  width: 100%;
+  width:
+    100%;
 
-  min-height: 52px;
+  min-height:
+    52px;
 
-  display: flex;
+  display:
+    flex;
 
-  align-items: center;
-  justify-content: space-between;
+  align-items:
+    center;
 
-  margin-top: 10px;
+  justify-content:
+    space-between;
 
-  padding: 0 18px;
+  margin-top:
+    10px;
+
+  padding:
+    0 18px;
 
   border:
     1px solid
@@ -777,30 +945,44 @@ form {
   color:
     var(--surface);
 
-  cursor: pointer;
+  cursor:
+    pointer;
 
   font-family:
     "Inter",
     sans-serif;
 
-  font-size: 9px;
-  font-weight: 600;
+  font-size:
+    9px;
 
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-weight:
+    600;
+
+  letter-spacing:
+    0.14em;
+
+  text-transform:
+    uppercase;
 
   transition:
-    background 0.25s ease,
-    color 0.25s ease,
-    transform 0.25s ease;
+    background
+    0.25s ease,
+
+    color
+    0.25s ease,
+
+    transform
+    0.25s ease;
 }
 
 
 .submit-arrow {
-  font-size: 18px;
+  font-size:
+    18px;
 
   transition:
-    transform 0.25s ease;
+    transform
+    0.25s ease;
 }
 
 
@@ -809,43 +991,63 @@ form {
    ========================================================= */
 
 .success-message {
-  position: relative;
-  z-index: 2;
+  position:
+    relative;
 
-  min-height: 500px;
+  z-index:
+    2;
 
-  display: flex;
+  min-height:
+    500px;
 
-  flex-direction: column;
+  display:
+    flex;
 
-  align-items: center;
-  justify-content: center;
+  flex-direction:
+    column;
 
-  text-align: center;
+  align-items:
+    center;
+
+  justify-content:
+    center;
+
+  text-align:
+    center;
 }
 
 
 .success-icon {
-  width: 54px;
-  height: 54px;
+  width:
+    54px;
 
-  display: flex;
+  height:
+    54px;
 
-  align-items: center;
-  justify-content: center;
+  display:
+    flex;
 
-  margin-bottom: 22px;
+  align-items:
+    center;
+
+  justify-content:
+    center;
+
+  margin-bottom:
+    22px;
 
   border:
     1px solid
     var(--gold);
 
-  border-radius: 50%;
+  border-radius:
+    50%;
 
   color:
     var(--gold);
 
-  font-size: 22px;
+  font-size:
+    22px;
 }
 
 
@@ -853,47 +1055,68 @@ form {
   color:
     var(--text-light);
 
-  font-size: 48px;
+  font-size:
+    48px;
 }
 
 
 .success-message p {
-  max-width: 350px;
+  max-width:
+    350px;
 
-  margin-top: 15px;
+  margin-top:
+    15px;
 
   color:
     var(--text-faint);
 
-  font-size: 12px;
+  font-size:
+    12px;
 
-  line-height: 1.8;
+  line-height:
+    1.8;
 }
 
 
 .reset-button {
-  margin-top: 25px;
+  margin-top:
+    25px;
 
-  padding: 11px 15px;
+  padding:
+    11px 15px;
 
   border:
     1px solid
-    rgba(184, 131, 42, 0.45);
+    rgba(
+      184,
+      131,
+      42,
+      0.45
+    );
 
-  border-radius: 7px;
+  border-radius:
+    7px;
 
-  background: transparent;
+  background:
+    transparent;
 
   color:
     var(--gold);
 
-  cursor: pointer;
+  cursor:
+    pointer;
 
-  font-size: 8px;
-  font-weight: 600;
+  font-size:
+    8px;
 
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-weight:
+    600;
+
+  letter-spacing:
+    0.12em;
+
+  text-transform:
+    uppercase;
 }
 
 
@@ -902,17 +1125,26 @@ form {
    ========================================================= */
 
 .location-card {
-  position: relative;
+  position:
+    relative;
 
-  min-height: 700px;
+  min-height:
+    700px;
 
-  padding: 38px;
+  padding:
+    38px;
 
-  overflow: hidden;
+  overflow:
+    hidden;
 
   border:
     1px solid
-    rgba(184, 131, 42, 0.28);
+    rgba(
+      184,
+      131,
+      42,
+      0.28
+    );
 
   border-radius:
     var(--radius-lg);
@@ -923,24 +1155,35 @@ form {
 
 
 .location-header {
-  position: relative;
-  z-index: 2;
+  position:
+    relative;
 
-  display: flex;
+  z-index:
+    2;
 
-  align-items: flex-start;
-  justify-content: space-between;
+  display:
+    flex;
 
-  margin-bottom: 25px;
+  align-items:
+    flex-start;
+
+  justify-content:
+    space-between;
+
+  margin-bottom:
+    25px;
 }
 
 
 .location-header h2 {
-  margin-top: 7px;
+  margin-top:
+    7px;
 
-  font-size: 38px;
+  font-size:
+    38px;
 
-  line-height: 0.95;
+  line-height:
+    0.95;
 }
 
 
@@ -949,17 +1192,29 @@ form {
    ========================================================= */
 
 .map-wrapper {
-  position: relative;
-  z-index: 2;
+  position:
+    relative;
 
-  width: 100%;
-  height: 390px;
+  z-index:
+    2;
 
-  overflow: hidden;
+  width:
+    100%;
+
+  height:
+    390px;
+
+  overflow:
+    hidden;
 
   border:
     1px solid
-    rgba(184, 131, 42, 0.25);
+    rgba(
+      184,
+      131,
+      42,
+      0.25
+    );
 
   border-radius:
     var(--radius-md);
@@ -970,16 +1225,25 @@ form {
 
 
 .map-wrapper iframe {
-  width: 100%;
-  height: 100%;
+  width:
+    100%;
 
-  display: block;
+  height:
+    100%;
 
-  border: 0;
+  display:
+    block;
+
+  border:
+    0;
 
   filter:
-    saturate(0.72)
-    sepia(0.08);
+    saturate(
+      0.72
+    )
+    sepia(
+      0.08
+    );
 }
 
 
@@ -988,33 +1252,47 @@ form {
    ========================================================= */
 
 .location-details {
-  position: relative;
-  z-index: 2;
+  position:
+    relative;
 
-  display: grid;
+  z-index:
+    2;
+
+  display:
+    grid;
 
   grid-template-columns:
     1fr 1fr;
 
-  gap: 25px;
+  gap:
+    25px;
 
-  margin-top: 28px;
+  margin-top:
+    28px;
 }
 
 
 .detail-label {
-  display: block;
+  display:
+    block;
 
-  margin-bottom: 8px;
+  margin-bottom:
+    8px;
 
   color:
     var(--gold);
 
-  font-size: 8px;
-  font-weight: 600;
+  font-size:
+    8px;
 
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
+  font-weight:
+    600;
+
+  letter-spacing:
+    0.15em;
+
+  text-transform:
+    uppercase;
 }
 
 
@@ -1022,27 +1300,35 @@ form {
   color:
     var(--text-muted);
 
-  font-size: 11px;
+  font-size:
+    11px;
 
-  line-height: 1.75;
+  line-height:
+    1.75;
 }
 
 
 .map-link {
-  display: inline-flex;
+  display:
+    inline-flex;
 
-  align-items: center;
+  align-items:
+    center;
 
-  gap: 10px;
+  gap:
+    10px;
 
   color:
     var(--text);
 
-  font-size: 11px;
+  font-size:
+    11px;
 
-  font-weight: 500;
+  font-weight:
+    500;
 
-  text-decoration: none;
+  text-decoration:
+    none;
 }
 
 
@@ -1050,74 +1336,109 @@ form {
   color:
     var(--gold);
 
-  font-size: 16px;
+  font-size:
+    16px;
 
   transition:
-    transform 0.25s ease;
+    transform
+    0.25s ease;
 }
 
 
 /* =========================================================
-   BOTTOM CONTACT
+   QUICK CONTACT
    ========================================================= */
 
 .contact-bottom {
-  display: grid;
+  display:
+    grid;
 
   grid-template-columns:
-    repeat(2, 1fr);
+    repeat(
+      2,
+      1fr
+    );
 
-  gap: 12px;
+  gap:
+    12px;
 
-  margin-top: 20px;
+  margin-top:
+    20px;
 }
 
 
 .contact-item {
-  position: relative;
+  position:
+    relative;
 
-  min-height: 120px;
+  min-height:
+    120px;
 
-  display: flex;
+  display:
+    flex;
 
-  flex-direction: column;
+  flex-direction:
+    column;
 
-  justify-content: center;
+  justify-content:
+    center;
 
-  padding: 24px;
+  padding:
+    24px;
 
   border:
     1px solid
-    rgba(184, 131, 42, 0.2);
+    rgba(
+      184,
+      131,
+      42,
+      0.2
+    );
 
   border-radius:
     var(--radius-md);
 
   background:
-    rgba(255, 255, 255, 0.08);
+    rgba(
+      255,
+      255,
+      255,
+      0.08
+    );
 
   color:
     var(--text);
 
-  text-decoration: none;
+  text-decoration:
+    none;
 
   transition:
-    transform 0.25s ease,
-    border-color 0.25s ease;
+    transform
+    0.25s ease,
+
+    border-color
+    0.25s ease;
 }
 
 
 .contact-item-label {
-  margin-bottom: 8px;
+  margin-bottom:
+    8px;
 
   color:
     var(--gold);
 
-  font-size: 8px;
-  font-weight: 600;
+  font-size:
+    8px;
 
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
+  font-weight:
+    600;
+
+  letter-spacing:
+    0.15em;
+
+  text-transform:
+    uppercase;
 }
 
 
@@ -1126,22 +1447,29 @@ form {
     "Cormorant Garamond",
     serif;
 
-  font-size: 24px;
+  font-size:
+    24px;
 
-  font-weight: 400;
+  font-weight:
+    400;
 }
 
 
 .contact-item-arrow {
-  position: absolute;
+  position:
+    absolute;
 
-  right: 20px;
-  bottom: 18px;
+  right:
+    20px;
+
+  bottom:
+    18px;
 
   color:
     var(--gold);
 
-  font-size: 17px;
+  font-size:
+    17px;
 }
 
 
@@ -1182,7 +1510,12 @@ form {
       translateY(-3px);
 
     border-color:
-      rgba(184, 131, 42, 0.45);
+      rgba(
+        184,
+        131,
+        42,
+        0.45
+      );
   }
 
 }

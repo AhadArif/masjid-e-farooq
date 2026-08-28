@@ -193,6 +193,7 @@ const today = new Intl.DateTimeFormat("en-GB", {
    HERO PARALLAX
    ========================================================= */
 
+const heroVideoSrc = "/videos/hero.mp4";
 const heroVideo = ref(null);
 const heroSection = ref(null);
 let rafId = null;
@@ -316,9 +317,9 @@ onBeforeUnmount(() => {
           aria-hidden="true"
         >
           <source
-  src="/videos/hero.mp4"
-  type="video/mp4"
-/>  
+            :src="heroVideoSrc"
+            type="video/mp4"
+          />
         </video>
 
         <div class="hero-overlay" />

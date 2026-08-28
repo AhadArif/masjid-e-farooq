@@ -51,7 +51,7 @@ useHead({
 const prayers = [
   ["Fajr", "5:35", "AM"],
   ["Sunrise", "6:18", "AM"],
-  ["Dhuhr", "1:00", "PM"],
+  ["Dhuhr", "1:20", "PM"],
   ["Asr", "5:15", "PM"],
   ["Maghrib", "6:40", "PM"],
   ["Isha", "8:30", "PM"],
@@ -646,9 +646,9 @@ onBeforeUnmount(() => {
             </div>
 
             <strong>
-              Khutbah 1:00 PM
+              Khutbah 1:15 PM
               <i>·</i>
-              Salah 1:15 PM
+              Salah 1:45 PM
             </strong>
 
             <span class="jummah-arrow">

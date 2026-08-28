@@ -316,9 +316,9 @@ onBeforeUnmount(() => {
           aria-hidden="true"
         >
           <source
-            src="/videos/hero.mp4"
-            type="video/mp4"
-          />
+  src="/videos/hero.mp4"
+  type="video/mp4"
+/>  
         </video>
 
         <div class="hero-overlay" />
